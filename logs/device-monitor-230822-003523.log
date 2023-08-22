@@ -1,0 +1,120 @@
+00:35:23.061 > Next animation
+00:35:23.061 > 0
+00:35:23.061 > Guru Meditation Error: Core  1 panic'ed (LoadProhibited). Exception was unhandled.
+00:35:23.061 > 
+00:35:23.061 > Core  1 register dump:
+00:35:23.061 > PC      : 0x42003e0d  PS      : 0x00060830  A0      : 0x82003e33  A1      : 0x3fcebb80  
+00:35:23.061 > A2      : 0x3fcf1d6c  A3      : 0x3fc9783c  A4      : 0x00000000  A5      : 0x00000000  
+00:35:23.061 > A6      : 0x00060023  A7      : 0x00000003  A8      : 0xffcf1cd8  A9      : 0x00000004  
+00:35:23.061 > A10     : 0x3fc9783c  A11     : 0x3fc97844  A12     : 0x3fc9783c  A13     : 0x09010000  
+00:35:23.061 > A14     : 0x00000001  A15     : 0x3fce9e40  SAR     : 0x00000010  EXCCAUSE: 0x0000001c  
+00:35:23.061 > EXCVADDR: 0xffcf1cd8  LBEG    : 0x40056f08  LEND    : 0x40056f12  LCOUNT  : 0x00000000  
+00:35:23.061 > 
+00:35:23.061 > 
+00:35:23.061 > Backtrace: 0x42003e0a:0x3fcebb80 0x42003e30:0x3fcebba0 0x42004637:0x3fcebbc0 0x420046e5:0x3fcebbe0 0x42003e3e:0x3fcebc00 0x42002864:0x3fcebc20 0x4202e2ad:0x3fcebc40 0x4200300b:0x3fcebc60 0x4200524d:0x3fcebc80 0x42002ffa:0x3fcebca0 0x42006664:0x3fcebcc0
+00:35:23.061 > 
+00:35:23.061 > 
+00:35:23.061 > 
+00:35:23.061 > 
+00:35:23.061 > ELF file SHA256: d2635073275b41e6
+00:35:23.061 > 
+00:35:23.061 > E (1725) esp_core_dump_flash: Core dump flash config is corrupted! CRC=0x7bd5c66f instead of 0x0
+00:35:23.061 > Rebooting...
+00:35:23.061 > ESP-ROM:esp32s3-20210327
+00:35:23.061 > Build:Mar 27 2021
+00:35:23.061 > rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+00:35:23.061 > Saved PC:0x4202eba6
+00:35:23.061 > SPIWP:0xee
+00:35:23.061 > mode:DIO, clock div:1
+00:35:23.061 > load:0x3fcd0108,len:0x1654
+00:35:23.061 > load:0x403b6000,len:0xed4
+00:35:23.061 > load:0x403ba000,len:0x32dc
+00:35:23.061 > entry 0x403b632c
+00:35:23.061 > [0;32mI (24) boot: ESP-IDF v4.4.1-405-g6c5fb29c2c 2nd stage bootloader[0m
+00:35:23.061 > [0;32mI (24) boot: compile time 04:21:58[0m
+00:35:23.061 > [0;32mI (24) boot: chip revision: 0[0m
+00:35:23.061 > [0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+00:35:23.061 > [0;32mI (32) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+00:35:23.061 > [0;32mI (37) boot.esp32s3: SPI Mode       : QIO[0m
+00:35:23.061 > [0;32mI (42) boot.esp32s3: SPI Flash Size : 4MB[0m
+00:35:23.061 > [0;32mI (47) boot: Enabling RNG early entropy source...[0m
+00:35:23.061 > [0;32mI (52) boot: Partition Table:[0m
+00:35:23.061 > [0;32mI (56) boot: ## Label            Usage          Type ST Offset   Length[0m
+00:35:23.066 > [0;32mI (63) boot:  0 nvs              WiFi data        01 02 00009000 00005000[0m
+00:35:23.073 > [0;32mI (70) boot:  1 otadata          OTA data         01 00 0000e000 00002000[0m
+00:35:23.081 > [0;32mI (78) boot:  2 ota_0            OTA app          00 10 00010000 00160000[0m
+00:35:23.088 > [0;32mI (85) boot:  3 ota_1            OTA app          00 11 00170000 00160000[0m
+00:35:23.096 > [0;32mI (93) boot:  4 uf2              factory app      00 00 002d0000 00040000[0m
+00:35:23.103 > [0;32mI (100) boot:  5 ffat             Unknown data     01 81 00310000 000f0000[0m
+00:35:23.110 > [0;32mI (108) boot: End of partition table[0m
+00:35:23.610 > [0;32mI (612) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=14444h ( 83012) map[0m
+00:35:23.623 > [0;32mI (625) esp_image: segment 1: paddr=0002446c vaddr=3fc93630 size=03e1ch ( 15900) load[0m
+00:35:23.626 > [0;32mI (628) esp_image: segment 2: paddr=00028290 vaddr=40374000 size=07d88h ( 32136) load[0m
+00:35:23.635 > [0;32mI (637) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=2fa94h (195220) map[0m
+00:35:23.667 > [0;32mI (669) esp_image: segment 4: paddr=0005fabc vaddr=4037bd88 size=0789ch ( 30876) load[0m
+00:35:23.673 > [0;32mI (675) esp_image: segment 5: paddr=00067360 vaddr=600fe000 size=0002ch (    44) load[0m
+00:35:23.680 > [0;32mI (682) boot: Loaded app from partition at offset 0x10000[0m
+00:35:23.684 > [0;32mI (682) boot: Disabling RNG early entropy source...[0m
+00:35:23.703 > E (705) esp_core_dump_flash: No core dump partition found!
+00:35:23.703 > E (705) esp_core_dump_flash: No core dump partition found!
+00:35:23.930 > Starting up...
+00:35:24.184 > Next animation
+00:35:24.184 > 0
+00:35:24.184 > Guru Meditation Error: Core  1 panic'ed (LoadProhibited). Exception was unhandled.
+00:35:24.184 > 
+00:35:24.184 > Core  1 register dump:
+00:35:24.184 > PC      : 0x42003e0d  PS      : 0x00060830  A0      : 0x82003e33  A1      : 0x3fcebb80  
+00:35:24.195 > A2      : 0x3fcf1d6c  A3      : 0x3fc9783c  A4      : 0x00000000  A5      : 0x00000000  
+00:35:24.201 > A6      : 0x00000000  A7      : 0x00000004  A8      : 0xffcf1cd8  A9      : 0x00000004  
+00:35:24.206 > A10     : 0x3fc9783c  A11     : 0x3fc97844  A12     : 0x3fc9783c  A13     : 0x04870000  
+00:35:24.217 > A14     : 0x00060023  A15     : 0x00000003  SAR     : 0x00000010  EXCCAUSE: 0x0000001c  
+00:35:24.223 > EXCVADDR: 0xffcf1cd8  LBEG    : 0x40056f08  LEND    : 0x40056f12  LCOUNT  : 0x00000000  
+00:35:24.234 > 
+00:35:24.234 > 
+00:35:24.234 > Backtrace: 0x42003e0a:0x3fcebb80 0x42003e30:0x3fcebba0 0x42004637:0x3fcebbc0 0x420046e5:0x3fcebbe0 0x42003e3e:0x3fcebc00 0x42002864:0x3fcebc20 0x4202e2ad:0x3fcebc40 0x4200300b:0x3fcebc60 0x4200524d:0x3fcebc80 0x42002ffa:0x3fcebca0 0x42006664:0x3fcebcc0
+00:35:24.256 > 
+00:35:24.256 > 
+00:35:24.256 > 
+00:35:24.256 > 
+00:35:24.256 > ELF file SHA256: d2635073275b41e6
+00:35:24.256 > 
+00:35:24.256 > E (783) esp_core_dump_flash: Core dump flash config is corrupted! CRC=0x7bd5c66f instead of 0x0
+00:35:24.278 > Rebooting...
+00:35:24.278 > ESP-ROM:esp32s3-20210327
+00:35:24.278 > Build:Mar 27 2021
+00:35:24.279 > rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+00:35:24.280 > Saved PC:0x4202eba6
+00:35:24.281 > SPIWP:0xee
+00:35:24.281 > mode:DIO, clock div:1
+00:35:24.283 > load:0x3fcd0108,len:0x1654
+00:35:24.286 > load:0x403b6000,len:0xed4
+00:35:24.289 > load:0x403ba000,len:0x32dc
+00:35:24.297 > entry 0x403b632c
+00:35:24.301 > [0;32mI (24) boot: ESP-IDF v4.4.1-405-g6c5fb29c2c 2nd stage bootloader[0m
+00:35:24.302 > [0;32mI (24) boot: compile time 04:21:58[0m
+00:35:24.304 > [0;32mI (24) boot: chip revision: 0[0m
+00:35:24.309 > [0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+00:35:24.315 > [0;32mI (32) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+00:35:24.319 > [0;32mI (37) boot.esp32s3: SPI Mode       : QIO[0m
+00:35:24.324 > [0;32mI (42) boot.esp32s3: SPI Flash Size : 4MB[0m
+00:35:24.329 > [0;32mI (47) boot: Enabling RNG early entropy source...[0m
+00:35:24.333 > [0;32mI (52) boot: Partition Table:[0m
+00:35:24.338 > [0;32mI (56) boot: ## Label            Usage          Type ST Offset   Length[0m
+00:35:24.346 > [0;32mI (63) boot:  0 nvs              WiFi data        01 02 00009000 00005000[0m
+00:35:24.353 > [0;32mI (70) boot:  1 otadata          OTA data         01 00 0000e000 00002000[0m
+00:35:24.360 > [0;32mI (78) boot:  2 ota_0            OTA app          00 10 00010000 00160000[0m
+00:35:24.368 > [0;32mI (85) boot:  3 ota_1            OTA app          00 11 00170000 00160000[0m
+00:35:24.375 > [0;32mI (93) boot:  4 uf2              factory app      00 00 002d0000 00040000[0m
+00:35:24.383 > [0;32mI (100) boot:  5 ffat             Unknown data     01 81 00310000 000f0000[0m
+00:35:24.389 > [0;32mI (108) boot: End of partition table[0m
+00:35:24.889 > [0;32mI (612) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=14444h ( 83012) map[0m
+00:35:24.903 > [0;32mI (625) esp_image: segment 1: paddr=0002446c vaddr=3fc93630 size=03e1ch ( 15900) load[0m
+00:35:24.906 > [0;32mI (628) esp_image: segment 2: paddr=00028290 vaddr=40374000 size=07d88h ( 32136) load[0m
+00:35:24.914 > [0;32mI (637) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=2fa94h (195220) map[0m
+00:35:24.946 > [0;32mI (669) esp_image: segment 4: paddr=0005fabc vaddr=4037bd88 size=0789ch ( 30876) load[0m
+00:35:24.953 > [0;32mI (675) esp_image: segment 5: paddr=00067360 vaddr=600fe000 size=0002ch (    44) load[0m
+00:35:24.960 > [0;32mI (682) boot: Loaded app from partition at offset 0x10000[0m
+00:35:24.964 > [0;32mI (682) boot: Disabling RNG early entropy source...[0m
+00:35:24.982 > E (705) esp_core_dump_flash: No core dump partition found!
+00:35:24.983 > E (705) esp_core_dump_flash: No core dump partition found!
+00:35:25.210 > Starting up...

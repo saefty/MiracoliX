@@ -1,0 +1,140 @@
+00:35:15.516 > Starting up...
+00:35:15.516 > Next animation
+00:35:15.516 > 0Guru Meditation Error: Core  1 panic'ed (LoadProhibited). Exception was unhandled.
+00:35:15.516 > 
+00:35:15.516 > Core  1 register dump:
+00:35:15.516 > PC      : 0x42003e0d  PS      : 0x00060830  A0      : 0x82003e33  A1      : 0x3fcebb80  
+00:35:15.516 > A2      : 0x3fcf1d6c  A3      : 0x3fc9783c  A4      : 0x00000000  A5      : 0x00000000  
+00:35:15.516 > A6      : 0x00000000  A7      : 0x00000004  A8      : 0xffcf1cd8  A9      : 0x00000004  
+00:35:15.516 > A10     : 0x3fc9783c  A11     : 0x3fc97844  A12     : 0x3fc9783c  A13     : 0x05a10000  
+00:35:15.516 > A14     : 0x3fceff44  A15     : 0x00000000  SAR     : 0x00000010  EXCCAUSE: 0x0000001c  
+00:35:15.516 > EXCVADDR: 0xffcf1cd8  LBEG    : 0x40056f08  LEND    : 0x40056f12  LCOUNT  : 0x00000000  
+00:35:15.516 > 
+00:35:15.516 > 
+00:35:15.516 > Backtrace: 0x42003e0a:0x3fcebb80 0x42003e30:0x3fcebba0 0x42004637:0x3fcebbc0 0x420046e5:0x3fcebbe0 0x42003e3e:0x3fcebc00 0x42002864:0x3fcebc20 0x4202e2ad:0x3fcebc40 0x4200300b:0x3fcebc60 0x4200524d:0x3fcebc80 0x42002ffa:0x3fcebca0 0x42006664:0x3fcebcc0
+00:35:15.516 > 
+00:35:15.516 > 
+00:35:15.516 > 
+00:35:15.516 > 
+00:35:15.516 > ELF file SHA256: d2635073275b41e6
+00:35:15.516 > 
+00:35:15.516 > E (840) esp_core_dump_flash: Core dump flash config is corrupted! CRC=0x7bd5c66f instead of 0x0
+00:35:15.516 > Rebooting...
+00:35:15.516 > ESP-ROM:esp32s3-20210327
+00:35:15.516 > Build:Mar 27 2021
+00:35:15.516 > rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+00:35:15.516 > Saved PC:0x4202eba6
+00:35:15.516 > SPIWP:0xee
+00:35:15.516 > mode:DIO, clock div:1
+00:35:15.516 > load:0x3fcd0108,len:0x1654
+00:35:15.516 > load:0x403b6000,len:0xed4
+00:35:15.516 > load:0x403ba000,len:0x32dc
+00:35:15.516 > entry 0x403b632c
+00:35:15.516 > [0;32mI (24) boot: ESP-IDF v4.4.1-405-g6c5fb29c2c 2nd stage bootloader[0m
+00:35:15.516 > [0;32mI (24) boot: compile time 04:21:58[0m
+00:35:15.516 > [0;32mI (24) boot: chip revision: 0[0m
+00:35:15.516 > [0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+00:35:15.516 > [0;32mI (32) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+00:35:15.516 > [0;32mI (37) boot.esp32s3: SPI Mode       : QIO[0m
+00:35:15.516 > [0;32mI (42) boot.esp32s3: SPI Flash Size : 4MB[0m
+00:35:15.516 > [0;32mI (47) boot: Enabling RNG early entropy source...[0m
+00:35:15.516 > [0;32mI (52) boot: Partition Table:[0m
+00:35:15.516 > [0;32mI (56) boot: ## Label            Usage          Type ST Offset   Length[0m
+00:35:15.516 > [0;32mI (63) boot:  0 nvs              WiFi data        01 02 00009000 00005000[0m
+00:35:15.516 > [0;32mI (70) boot:  1 otadata          OTA data         01 00 0000e000 00002000[0m
+00:35:15.517 > [0;32mI (78) boot:  2 ota_0            OTA app          00 10 00010000 00160000[0m
+00:35:15.517 > [0;32mI (85) boot:  3 ota_1            OTA app          00 11 00170000 00160000[0m
+00:35:15.517 > [0;32mI (93) boot:  4 uf2              factory app      00 00 002d0000 00040000[0m
+00:35:15.517 > [0;32mI (100) boot:  5 ffat             Unknown data     01 81 00310000 000f0000[0m
+00:35:15.517 > [0;32mI (108) boot: End of partition table[0m
+00:35:15.667 > [0;32mI (612) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=14444h ( 83012) map[0m
+00:35:15.680 > [0;32mI (625) esp_image: segment 1: paddr=0002446c vaddr=3fc93630 size=03e1ch ( 15900) load[0m
+00:35:15.683 > [0;32mI (628) esp_image: segment 2: paddr=00028290 vaddr=40374000 size=07d88h ( 32136) load[0m
+00:35:15.692 > [0;32mI (637) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=2fa94h (195220) map[0m
+00:35:15.724 > [0;32mI (669) esp_image: segment 4: paddr=0005fabc vaddr=4037bd88 size=0789ch ( 30876) load[0m
+00:35:15.730 > [0;32mI (675) esp_image: segment 5: paddr=00067360 vaddr=600fe000 size=0002ch (    44) load[0m
+00:35:15.737 > [0;32mI (682) boot: Loaded app from partition at offset 0x10000[0m
+00:35:15.741 > [0;32mI (682) boot: Disabling RNG early entropy source...[0m
+00:35:15.760 > E (705) esp_core_dump_flash: No core dump partition found!
+00:35:15.760 > E (705) esp_core_dump_flash: No core dump partition found!
+00:35:15.987 > Starting up...
+00:35:16.101 > Next animation
+00:35:16.101 > 0Guru Meditation Error: Core  1 panic'ed (LoadProhibited). Exception was unhandled.
+00:35:16.101 > 
+00:35:16.101 > Core  1 register dump:
+00:35:16.101 > PC      : 0x42003e0d  PS      : 0x00060830  A0      : 0x82003e33  A1      : 0x3fcebb80  
+00:35:16.111 > A2      : 0x3fcf1d6c  A3      : 0x3fc9783c  A4      : 0x00000000  A5      : 0x00000000  
+00:35:16.115 > A6      : 0x00000000  A7      : 0x00000004  A8      : 0xffcf1cd8  A9      : 0x00000004  
+00:35:16.121 > A10     : 0x3fc9783c  A11     : 0x3fc97844  A12     : 0x3fc9783c  A13     : 0x03fc0000  
+00:35:16.132 > A14     : 0x00060023  A15     : 0x00000003  SAR     : 0x00000010  EXCCAUSE: 0x0000001c  
+00:35:16.138 > EXCVADDR: 0xffcf1cd8  LBEG    : 0x40056f08  LEND    : 0x40056f12  LCOUNT  : 0x00000000  
+00:35:16.149 > 
+00:35:16.149 > 
+00:35:16.149 > Backtrace: 0x42003e0a:0x3fcebb80 0x42003e30:0x3fcebba0 0x42004637:0x3fcebbc0 0x420046e5:0x3fcebbe0 0x42003e3e:0x3fcebc00 0x42002864:0x3fcebc20 0x4202e2ad:0x3fcebc40 0x4200300b:0x3fcebc60 0x4200524d:0x3fcebc80 0x42002ffa:0x3fcebca0 0x42006664:0x3fcebcc0
+00:35:16.171 > 
+00:35:16.171 > 
+00:35:16.171 > 
+00:35:16.171 > 
+00:35:16.171 > ELF file SHA256: d2635073275b41e6
+00:35:16.171 > 
+00:35:16.171 > E (641) esp_core_dump_flash: Core dump flash config is corrupted! CRC=0x7bd5c66f instead of 0x0
+00:35:16.193 > Rebooting...
+00:35:16.193 > ESP-ROM:esp32s3-20210327
+00:35:16.193 > Build:Mar 27 2021
+00:35:16.194 > rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+00:35:16.194 > Saved PC:0x400559da
+00:35:16.196 > SPIWP:0xee
+00:35:16.196 > mode:DIO, clock div:1
+00:35:16.198 > load:0x3fcd0108,len:0x1654
+00:35:16.201 > load:0x403b6000,len:0xed4
+00:35:16.204 > load:0x403ba000,len:0x32dc
+00:35:16.212 > entry 0x403b632c
+00:35:16.216 > [0;32mI (24) boot: ESP-IDF v4.4.1-405-g6c5fb29c2c 2nd stage bootloader[0m
+00:35:16.217 > [0;32mI (24) boot: compile time 04:21:58[0m
+00:35:16.219 > [0;32mI (24) boot: chip revision: 0[0m
+00:35:16.224 > [0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+00:35:16.229 > [0;32mI (32) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+00:35:16.234 > [0;32mI (37) boot.esp32s3: SPI Mode       : QIO[0m
+00:35:16.239 > [0;32mI (42) boot.esp32s3: SPI Flash Size : 4MB[0m
+00:35:16.244 > [0;32mI (47) boot: Enabling RNG early entropy source...[0m
+00:35:16.248 > [0;32mI (52) boot: Partition Table:[0m
+00:35:16.253 > [0;32mI (56) boot: ## Label            Usage          Type ST Offset   Length[0m
+00:35:16.261 > [0;32mI (63) boot:  0 nvs              WiFi data        01 02 00009000 00005000[0m
+00:35:16.268 > [0;32mI (70) boot:  1 otadata          OTA data         01 00 0000e000 00002000[0m
+00:35:16.275 > [0;32mI (78) boot:  2 ota_0            OTA app          00 10 00010000 00160000[0m
+00:35:16.283 > [0;32mI (85) boot:  3 ota_1            OTA app          00 11 00170000 00160000[0m
+00:35:16.290 > [0;32mI (93) boot:  4 uf2              factory app      00 00 002d0000 00040000[0m
+00:35:16.298 > [0;32mI (100) boot:  5 ffat             Unknown data     01 81 00310000 000f0000[0m
+00:35:16.304 > [0;32mI (108) boot: End of partition table[0m
+00:35:16.310 > [0;32mI (112) boot: Detect double reset using RC on GPIO 34 to enter UF2 bootloader[0m
+00:35:16.317 > [0;32mI (120) esp_image: segment 0: paddr=002d0020 vaddr=3c020020 size=065b4h ( 26036) map[0m
+00:35:16.326 > [0;32mI (132) esp_image: segment 1: paddr=002d65dc vaddr=3fc90030 size=01c74h (  7284) load[0m
+00:35:16.334 > [0;32mI (138) esp_image: segment 2: paddr=002d8258 vaddr=40374000 size=07dc0h ( 32192) load[0m
+00:35:16.344 > [0;32mI (151) esp_image: segment 3: paddr=002e0020 vaddr=42000020 size=143c8h ( 82888) map[0m
+00:35:16.359 > [0;32mI (166) esp_image: segment 4: paddr=002f43f0 vaddr=4037bdc0 size=04264h ( 16996) load[0m
+00:35:16.362 > [0;32mI (170) esp_image: segment 5: paddr=002f865c vaddr=50000000 size=00010h (    16) load[0m
+00:35:16.370 > [0;32mI (177) boot: Loaded app from partition at offset 0x2d0000[0m
+00:35:16.376 > [0;32mI (178) boot: Disabling RNG early entropy source...[0m
+00:35:16.388 > [0;32mI (195) cpu_start: Pro cpu up.[0m
+00:35:16.388 > [0;32mI (195) cpu_start: Starting app cpu, entry point is 0x40374d0c[0m
+00:35:16.390 > [0;32mI (178) cpu_start: App cpu up.[0m
+00:35:16.402 > [0;32mI (209) cpu_start: Pro cpu start user code[0m
+00:35:16.402 > [0;32mI (210) cpu_start: cpu freq: 160000000[0m
+00:35:16.404 > [0;32mI (210) cpu_start: Application information:[0m
+00:35:16.409 > [0;32mI (212) cpu_start: Project name:     tinyuf2[0m
+00:35:16.414 > [0;32mI (217) cpu_start: App version:      0.10.2[0m
+00:35:16.420 > [0;32mI (222) cpu_start: Compile time:     Jun 24 2022 04:21:54[0m
+00:35:16.426 > [0;32mI (228) cpu_start: ELF file SHA256:  40515fb2e6caf07a...[0m
+00:35:16.432 > [0;32mI (234) cpu_start: ESP-IDF:          v4.4.1-405-g6c5fb29c2c[0m
+00:35:16.438 > [0;32mI (240) heap_init: Initializing. RAM available for dynamic allocation:[0m
+00:35:16.445 > [0;32mI (248) heap_init: At 3FCA53B0 len 0003AC50 (235 KiB): D/IRAM[0m
+00:35:16.452 > [0;32mI (254) heap_init: At 3FCE0000 len 0000EE34 (59 KiB): STACK/DRAM[0m
+00:35:16.458 > [0;32mI (261) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+00:35:16.465 > [0;32mI (267) heap_init: At 600FE000 len 00002000 (8 KiB): RTCRAM[0m
+00:35:16.470 > [0;32mI (274) spi_flash: detected chip: generic[0m
+00:35:16.474 > [0;32mI (278) spi_flash: flash io: qio[0m
+00:35:16.479 > [0;32mI (282) sleep: Configure to isolate all GPIO pins in sleep state[0m
+00:35:16.486 > [0;32mI (288) sleep: Enable automatic switching of GPIO sleep configuration[0m
+00:35:16.493 > [0;32mI (296) cpu_start: Starting scheduler on PRO CPU.[0m
+00:35:16.498 > [0;32mI (0) cpu_start: Starting scheduler on APP CPU.[0m
+00:35:16.503 > [0;32mI (316) gpio: GPIO[21]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m

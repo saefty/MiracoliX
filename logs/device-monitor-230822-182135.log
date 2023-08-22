@@ -1,0 +1,28 @@
+18:21:35.350 > [0;32mI (675) esp_image: segment 4: paddr=0005fac0 vaddr=4037bd6c size=078b8h ( 30904) load[0m
+18:21:35.350 > [0;32mI (681) esp_image: segment 5: paddr=00067380 vaddr=600fe000 size=0002ch (    44) load[0m
+18:21:35.350 > [0;32mI (688) boot: Loaded app from partition at offset 0x10000[0m
+18:21:35.350 > [0;32mI (688) boot: Disabling RNG early entropy source...[0m
+18:21:35.350 > E (711) esp_core_dump_flash: No core dump partition found!
+18:21:35.350 > E (711) esp_core_dump_flash: No core dump partition found!
+18:21:35.350 > Starting up...
+18:21:43.129 > Next animation
+18:21:43.129 > 0
+18:21:43.129 > 1
+18:21:44.801 > Next animation
+18:21:44.801 > 1
+18:21:44.801 > 2
+18:21:45.201 > Next animation
+18:21:45.201 > 2
+18:21:45.201 > 3
+18:21:45.666 > Next animation
+18:21:45.666 > 3
+18:21:45.666 > 4
+18:21:46.120 > Next animation
+18:21:46.120 > 4
+18:21:46.120 > 5
+18:21:46.699 > Next animation
+18:21:46.699 > 5
+18:21:46.699 > 6
+18:21:47.526 > Next animation
+18:21:47.526 > 6
+18:21:47.526 > 0
