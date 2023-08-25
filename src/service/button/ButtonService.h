@@ -9,9 +9,10 @@
 #ifndef ButtonService_h
 #define ButtonService_h
 
-
 void invokePowerOff();
-void invokeToggleState();
+void invokeNext();
+void invokePrevious();
+void invokeEvent();
 
 class ButtonService
 {
@@ -26,28 +27,33 @@ public:
     void init();
     void tick();
     void next();
+    void previous();
     void powerOff();
-    // singleton
-private:
+    void toggleEvent();
+
+private: // singleton
     // Private constructor to prevent external instantiation
-    ButtonService(int pinMain, int pinMesh, int pinMode, MiracoliState &state);
+    ButtonService(int pinMain, int pinMode, int pinMesh, MiracoliState &state);
 
     // Delete copy constructor and assignment operator to prevent copying
-    ButtonService(const ButtonService&) = delete;
-    ButtonService& operator=(const ButtonService&) = delete;
+    ButtonService(const ButtonService &) = delete;
+    ButtonService &operator=(const ButtonService &) = delete;
 
     static std::unique_ptr<ButtonService> instance_; // Smart pointer for the instance
 public:
-   // Function to get the singleton instance
-    static ButtonService& getInstance(int pinMain, int pinMesh, int pinMode, MiracoliState &state) {
+    // Function to get the singleton instance
+    static ButtonService &getInstance(int pinMain, int pinMode, int pinMesh, MiracoliState &state)
+    {
         // Create the instance if it doesn't exist
-        if (!instance_) {
-            instance_ = std::unique_ptr<ButtonService>(new ButtonService(pinMain, pinMesh, pinMode, state));
+        if (!instance_)
+        {
+            instance_ = std::unique_ptr<ButtonService>(new ButtonService(pinMain, pinMode, pinMesh, state));
         }
         return *instance_;
     }
 
-    static ButtonService& getInstance() {
+    static ButtonService &getInstance()
+    {
         return *instance_;
     }
 };

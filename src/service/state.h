@@ -1,8 +1,9 @@
 #pragma once
-
+#include <Preferences.h>
 #include <vector>
 #include <atomic>
-#include "animation/framework/animation.h"
+
+#include "animation/framework/AnimationDeclarations.h"
 
 #ifndef state_h
 #define state_h
@@ -11,42 +12,38 @@
 #define LED_OFFSET = 2
 #define LENGTH = 20
 
-typedef enum
-{
-    MODE_OFF, // set LED "OFF".
-    MODE_ON,  // set LED "ON"
-    RED,
-    GREEN
-} COLOR_MODE;
-
 struct MiracoliState
 {
-    COLOR_MODE mode;
+    EventManager gEM;
+    Preferences pref;
     Animation *currentAnimation;
     std::atomic<int> currentAnimationIndex;
-    std::vector<Animation *> animations;
+    std::vector<Animation *> animations{
+        new SquareRotationAnimation(gEM, strip, NUM_LEDS, 560),
+        new FireAnimation(gEM, strip, NUM_LEDS, 30, CRGBPalette16(CRGB::Blue, CRGB::Purple, CRGB::Black)),
+        new FireAnimation(gEM, strip, NUM_LEDS, 30, CRGBPalette16(CRGB::Blue, CRGB::Purple, CRGB::Black), -1),
+        new FireAnimation(gEM, strip, NUM_LEDS, 30, HeatColors_p),
+        new FireAnimation(gEM, strip, NUM_LEDS, 30, HeatColors_p, -1),
+        new FireAnimation(gEM, strip, NUM_LEDS, 30, RainbowColors_p),
+        new FireAnimation(gEM, strip, NUM_LEDS, 30, RainbowColors_p, -1),
+        new FireAnimation(gEM, strip, NUM_LEDS, 30, LavaColors_p),
+        new FireAnimation(gEM, strip, NUM_LEDS, 30, LavaColors_p, -1),
+        new RainbowAnimation(gEM, strip, NUM_LEDS, 30, 5),
+        new BlinkAnimation(gEM, strip, 30, NUM_LEDS, CRGB::Red, CRGB::Black, 500, 500),
+        new RainbowAnimation(gEM, strip, NUM_LEDS, 30, 2),
+        new BlinkAnimation(gEM, strip, NUM_LEDS, 1, CRGB::Blue, CRGB::Black, 100, 200)};
     CRGB strip[NUM_LEDS];
 
 public:
-    MiracoliState(COLOR_MODE mode) : mode(mode), currentAnimationIndex(0)
+    MiracoliState() : currentAnimationIndex(0), currentAnimation() {}
+     void init()
     {
-        this->animations.push_back(new SquareRotationAnimation(strip, NUM_LEDS, 120));
-        this->animations.push_back(new FireAnimation(TimingHelper(20), strip, NUM_LEDS, CRGBPalette16(CRGB::Blue, CRGB::Purple, CRGB::Black)));
-        this->animations.push_back(new FireAnimation(TimingHelper(25), strip, NUM_LEDS, CRGBPalette16(CRGB::Blue, CRGB::Purple, CRGB::Black), -1));
-        this->animations.push_back(new FireAnimation(TimingHelper(25), strip, NUM_LEDS, HeatColors_p));
-        this->animations.push_back(new FireAnimation(TimingHelper(25), strip, NUM_LEDS, HeatColors_p, -1));
-        this->animations.push_back(new FireAnimation(TimingHelper(18), strip, NUM_LEDS, RainbowColors_p));
-        this->animations.push_back(new FireAnimation(TimingHelper(18), strip, NUM_LEDS, RainbowColors_p, -1));
-        this->animations.push_back(new FireAnimation(TimingHelper(18), strip, NUM_LEDS, LavaColors_p));
-        this->animations.push_back(new FireAnimation(TimingHelper(18), strip, NUM_LEDS, LavaColors_p, -1));
-
-        this->animations.push_back(new RainbowAnimation(TimingHelper(30), strip, NUM_LEDS, 5));
-        this->animations.push_back(new BlinkAnimation(strip, NUM_LEDS, CRGB::Red, CRGB::Black, 500, 500));
-        this->animations.push_back(new RainbowAnimation(TimingHelper(40), strip, NUM_LEDS, 2));
-        this->animations.push_back(new BlinkAnimation(strip, NUM_LEDS, CRGB::Green, CRGB::Black, 250, 500));
-        this->animations.push_back(new BlinkAnimation(strip, NUM_LEDS, CRGB::Blue, CRGB::Black, 100, 200));
-
-        this->currentAnimation = this->animations[currentAnimationIndex.load()];
+        pref.begin("miracoli", false);
+        Serial.printf("Current animation index: %d\n", pref.getInt("index", 0));
+        this->currentAnimationIndex.exchange(std::min(pref.getInt("index", 0), static_cast<int>(animations.size()) - 1));
+        this->currentAnimation = this->animations[this->currentAnimationIndex.load()];
+        this->currentAnimation->init();
+        pref.end();
     }
     MiracoliState(const MiracoliState &) = delete;
 };

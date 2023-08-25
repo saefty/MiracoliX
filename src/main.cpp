@@ -1,3 +1,4 @@
+#include <memory>
 #include <painlessmesh.h>
 #include <TaskSchedulerDeclarations.h>
 #include <Arduino.h>
@@ -5,12 +6,14 @@
 #include <FastLED.h>
 #include <OneButton.h>
 #include <esp_sleep.h>
+
 #include "service/mesh/MeshService.h"
 #include "service/button/ButtonService.h"
 #include "config.h"
 #include "service/state.h"
 #include "service/animation/framework/animation.h"
-#include <memory>
+
+
 extern const uint8_t gamma8[];
 
 void sysTick();
@@ -19,7 +22,7 @@ Scheduler SYSTEM_SCHEDULER;
 Scheduler ANIMATION_SCHEDULER;
 CRGB leds[1];
 
-MiracoliState STATE(RED); // no action when starting
+MiracoliState STATE; // no action when starting
 
 MeshService meshService(&SYSTEM_SCHEDULER);
 std::unique_ptr<ButtonService> ButtonService::instance_ = nullptr;
@@ -28,17 +31,21 @@ ButtonService &buttonService = ButtonService::getInstance(6, 9, 10, STATE);
 void setup()
 {
   Serial.begin(115200);
-  delay(300);
   Serial.println("Starting up...");
+  delay(100);
   pinMode(LED_BUILTIN, OUTPUT);
   FastLED.addLeds<WS2812B, PIN_NEOPIXEL, GRB>(leds, 1);
   FastLED.addLeds<WS2812B, GPIO_NUM_5, GRB>(STATE.strip, NUM_LEDS).setCorrection(TypicalLEDStrip);
-  ;
+
   FastLED.setBrightness(125);
 
   // meshService.init();
+  STATE.init();
   buttonService.init();
   esp_sleep_enable_ext0_wakeup(GPIO_NUM_6, 0); // 1 = High, 0 = Low
+  Serial.println("Starting up done");
+
+  
 }
 
 void sysTick()
@@ -47,18 +54,24 @@ void sysTick()
   // meshService.update();
 }
 
+void eventsTick()
+{
+  STATE.gEM.processEvent();
+}
+
 void animationCallback()
 {
   STATE.currentAnimation->tick();
 }
 
-Task tickButtons(TASK_IMMEDIATE, TASK_FOREVER, &sysTick, &ANIMATION_SCHEDULER, true);
-Task animationTask(TASK_IMMEDIATE, TASK_FOREVER, &animationCallback, &ANIMATION_SCHEDULER, true);
+Task sys(TASK_IMMEDIATE, TASK_FOREVER, &sysTick, &SYSTEM_SCHEDULER, true);
+Task events(150 * TASK_MILLISECOND, TASK_FOREVER, &eventsTick, &SYSTEM_SCHEDULER, true);
+Task animation(TASK_IMMEDIATE, TASK_FOREVER, &animationCallback, &ANIMATION_SCHEDULER, true);
 
 void loop()
 {
   // Add entropy to random number generator; we use a lot of it.
-  random16_add_entropy(random());
+  // random16_add_entropy(random());
   SYSTEM_SCHEDULER.execute();
   ANIMATION_SCHEDULER.execute();
 }
