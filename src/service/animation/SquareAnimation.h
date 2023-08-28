@@ -1,19 +1,34 @@
 #pragma once
 #include "Animation.h"
+#include "../MiracoliState.h"
 
 #ifndef Square_h
 #define Square_h
+
+struct Sphere
+{
+    sensors_vec_t center;
+    double radius;
+};
+
+struct Cube
+{
+    sensors_vec_t minPoint; // The minimum point (bottom-left-back corner)
+    sensors_vec_t maxPoint; // The maximum point (top-right-front corner)
+};
+
 class SquareRotationAnimation : public Animation
 {
 private:
-    float angle;
+    double angle;
+    double roation = 0.0;
     bool tilt = false;
     TBlendType currentBlending = LINEARBLEND;
     CRGBPalette16 currentPalette = RainbowColors_p;
 
 public:
-    SquareRotationAnimation(EventManager &eventManager, CRGB leds[], int numLeds, int frameRate)
-        : Animation(eventManager, leds, numLeds, frameRate), angle(0) {}
+    SquareRotationAnimation(MiracoliState &state, int numLeds, int frameRate)
+        : Animation(state, numLeds, frameRate), angle(0) {}
 
     virtual void operator()(int eventCode, int eventParam) override
     {
@@ -21,14 +36,19 @@ public:
         SetupTotallyRandomPalette();
         // Do something with the event
     };
-    int polarToCartesianX(float angle, int radius)
+    int polarToCartesianX(float theta, float phi, int radius)
     {
-        return radius * cos(angle);
+        return radius * cos(theta) * sin(phi);
     }
 
-    int polarToCartesianY(float angle, int radius)
+    int polarToCartesianY(float theta, float phi, int radius)
     {
-        return radius * sin(angle);
+        return radius * sin(theta) * sin(phi);
+    }
+
+    int polarToCartesianZ(float phi, int radius)
+    {
+        return radius * cos(phi);
     }
 
     bool intersectSquare(int x, int y, int halfLength, int xOffset, int yOffset)
@@ -38,24 +58,64 @@ public:
         int minY = -halfLength + yOffset;
         int maxY = halfLength + yOffset;
 
-        return (x >= minX && x <= maxX) && (y >= minY && y <= maxY);
+        return ((x >= minX) && (x <= maxX)) &&
+               ((y >= minY) && (y <= maxY));
+    }
+    bool doesIntersectSphere(const sensors_vec_t &point, const Sphere &sphere)
+    {
+        double distanceSquared = (point.x - sphere.center.x) * (point.x - sphere.center.x) +
+                                 (point.y - sphere.center.y) * (point.y - sphere.center.y) +
+                                 (point.z - sphere.center.z) * (point.z - sphere.center.z);
+
+        return distanceSquared <= (sphere.radius * sphere.radius);
+    }
+
+    bool doesIntersectCube(const sensors_vec_t &point, const Cube &cube)
+    {
+        return (point.x >= cube.minPoint.x && point.x <= cube.maxPoint.x &&
+                point.y >= cube.minPoint.y && point.y <= cube.maxPoint.y &&
+                point.z >= cube.minPoint.z && point.z <= cube.maxPoint.z);
     }
 
     void tick() override
     {
-  
+
+        if (!timing.shouldUpdate())
+        {
+            return;
+        }
 
         // Clear LEDs
         FastLED.clear();
 
         // half rotation
-        int biggerThanPi = angle < PI ? 1 : -1;
+
+        sensors_vec_t euler = state.orientation;
         int middle = floor(numLeds / 4.0f);
         for (int i = -middle; i < middle; i++)
         {
-            int cartesianX = polarToCartesianX(angle, i);
-            int cartesianY = polarToCartesianY(angle, i);
+            float cartesianX = polarToCartesianX(euler.x * PI / 180, euler.z * PI / 180, i);
+            float cartesianY = polarToCartesianY(euler.y * PI / 180, euler.z * PI / 180, i);
+            float cartesianZ = polarToCartesianZ(euler.z * PI / 180, i);
 
+            if (doesIntersectSphere({cartesianX, cartesianY, cartesianZ}, {{6, 0, 0}, 2.0f}))
+            {
+                mutateBothSides(numLeds, middle + i, CRGB::Green);
+            }
+            else if (doesIntersectSphere({cartesianX, cartesianY, cartesianZ}, {{0, 0, 6}, 2.0f}))
+            {
+                mutateBothSides(numLeds, middle + i, CRGB::Blue);
+            }
+            else if (doesIntersectCube({cartesianX, cartesianY, cartesianZ}, {{-9, -8, -8}, {-1, -1, -1}}))
+            {
+                mutateBothSides(numLeds, middle + i, CRGB::Red);
+            }
+            else
+            {
+                mutateBothSides(numLeds, middle + i, CRGB::Black);
+            }
+
+            /*
             if (intersectSquare(cartesianX, cartesianY, 3, 6, 6))
             {
                 mutateBothSides(numLeds, middle + i, ColorFromPalette(currentPalette, angle, 125, currentBlending));
@@ -72,38 +132,9 @@ public:
             {
                 mutateBothSides(numLeds, middle + i, CRGB::Black);
             }
+            */
         }
-
-        // Update angle for next frame
-        // Half rotations with turning back
-        if (!tilt)
-        {
-            angle += 2 * PI / timing.getFrameRate();
-        }
-        else
-        {
-            angle -= 2 * PI / timing.getFrameRate();
-        }
-
-        if (angle >= PI)
-        {
-            tilt = true;
-        }
-        else if (angle <= 0)
-        {
-            tilt = false;
-        }
-
-        /*
-        Full rotation
-        angle += 2 * PI / frameRate;
-        if (angle >= 2 * PI)
-        {
-            angle = 0;
-        }
-        */
         FastLED.show();
-        ChangePalettePeriodically();
     }
 
     void ChangePalettePeriodically()

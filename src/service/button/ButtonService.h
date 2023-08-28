@@ -1,10 +1,10 @@
 #pragma once
 
 #include <memory> // For std::unique_ptr
-#include "config.h"
 #include <OneButton.h>
 #include <TaskSchedulerDeclarations.h>
-#include "../state.h"
+#include "../MiracoliState.h"
+#include "../animation/Animation.h"
 
 #ifndef ButtonService_h
 #define ButtonService_h

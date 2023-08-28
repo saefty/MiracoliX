@@ -1,7 +1,6 @@
 #include <FastLED.h>
 #include <Preferences.h>
 #include "ButtonService.h"
-#include "config.h"
 
 ButtonService::ButtonService(int pinMain, int pinMode, int pinMesh, MiracoliState &state) : _state(state)
 {
@@ -55,11 +54,11 @@ void ButtonService::next()
 
     Serial.println("Next animation");
     _state.currentAnimation->stop();
-    int nextIndex = (_state.currentAnimationIndex.load() + 1) % _state.animations.size();
+    int nextIndex = (_state.currentAnimationIndex.load() + 1) % _state.animations->size();
 
     Serial.println(nextIndex);
     _state.currentAnimationIndex.exchange(nextIndex);
-    _state.currentAnimation = _state.animations[nextIndex];
+    _state.currentAnimation = _state.animations->at(nextIndex);
 
     _state.currentAnimation->init();
     _state.pref.putInt("index", _state.currentAnimationIndex.load());
@@ -73,11 +72,11 @@ void ButtonService::previous()
 
     Serial.println("Next animation");
     _state.currentAnimation->stop();
-    int nextIndex = (_state.currentAnimationIndex.load() - 1) % _state.animations.size();
+    int nextIndex = (_state.currentAnimationIndex.load() - 1) % _state.animations->size();
 
     Serial.println(nextIndex);
     _state.currentAnimationIndex.exchange(nextIndex);
-    _state.currentAnimation = _state.animations[nextIndex];
+    _state.currentAnimation = _state.animations->at(nextIndex);
 
     _state.currentAnimation->init();
     _state.pref.putInt("index", _state.currentAnimationIndex.load());
