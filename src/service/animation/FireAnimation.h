@@ -49,6 +49,7 @@ public:
     void tick() override
     {
         syncAcceleration(5);
+        FastLED.setBrightness(80);
         if (!timing.shouldUpdate())
         {
             return;

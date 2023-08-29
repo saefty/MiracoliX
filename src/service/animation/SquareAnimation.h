@@ -80,6 +80,7 @@ public:
     void tick() override
     {
 
+        FastLED.setBrightness(150);
         if (!timing.shouldUpdate())
         {
             return;

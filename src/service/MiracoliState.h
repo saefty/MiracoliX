@@ -17,16 +17,22 @@ public:
     Preferences pref;
     sensors_vec_t orientation;
     sensors_vec_t acceleration;
+    sensors_vec_t gravitationAcceleration;
+
     Animation *currentAnimation;
     std::atomic<int> currentAnimationIndex;
     std::vector<Animation *> animations;
     CRGB *leds = nullptr;
-    MiracoliState() : currentAnimationIndex(0), currentAnimation(), orientation(), acceleration() {
+    CLEDController &onBoardController;
+    CLEDController &stripController;
+    int numLeds;
+    MiracoliState(CRGB *leds, int numLeds, CLEDController &onBoardController, CLEDController &stripController) : numLeds(numLeds), onBoardController(onBoardController), stripController(stripController), currentAnimationIndex(0), currentAnimation(), orientation(), acceleration()
+    {
+        this->leds = leds;
     }
-    void init(std::vector<Animation *> animations, CRGB *leds)
+    void init(std::vector<Animation *> animations)
     {
         this->animations = animations;
-        this->leds = leds;
         pref.begin("miracoli", false);
         Serial.printf("Current animation index: %d\n", pref.getInt("index", 0));
         this->currentAnimationIndex.exchange(std::min(pref.getInt("index", 0), static_cast<int>(animations.size()) - 1));

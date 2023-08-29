@@ -8,5 +8,6 @@
 #include "FireAnimation.h"
 
 #include "LarsonScanner.h"
+#include "PhysicalAnimation.h"
 #include "AccelerationColorAnimation.h"
 #include "StaticMapAnimation.h"

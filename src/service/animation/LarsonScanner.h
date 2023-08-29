@@ -26,11 +26,12 @@ public:
 
     void tick() override
     {
+        FastLED.setBrightness(150);
         unsigned long currentMillis = millis();
         int middle = numLeds / 2;
         int scannerWidth = 5; // Width of the scanner in pixels
       
-        syncAcceleration();
+        syncAcceleration(5);
         if (timing.shouldUpdate())
         {
             previousMillis = currentMillis;

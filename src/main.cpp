@@ -13,7 +13,7 @@
 #include "service/button/ButtonService.h"
 
 #include "service/sensor/Orientation.h"
-#include "service/sensor/BatteryStatus.h"
+#include "service/sensor/DeepSleep.h"
 
 #define NUM_LEDS 35 * 2
 #define LED_OFFSET = 2
@@ -24,15 +24,18 @@ void animationCallback();
 Scheduler SYSTEM_SCHEDULER;
 Scheduler ANIMATION_SCHEDULER;
 CRGB leds[1];
-
+CLEDController &onBoardController = FastLED.addLeds<WS2812B, PIN_NEOPIXEL, GRB>(leds, 1);
 CRGB strip[NUM_LEDS];
-MiracoliState STATE;
+CLEDController &stripController = FastLED.addLeds<WS2812B, PIN_NEOPIXEL, GRB>(leds, 1);
+
+MiracoliState STATE(strip, NUM_LEDS, onBoardController, stripController);
 
 MeshService meshService(&SYSTEM_SCHEDULER);
 std::unique_ptr<ButtonService> ButtonService::instance_ = nullptr;
 ButtonService &buttonService = ButtonService::getInstance(6, 9, 10, STATE);
 
 Orientation bno(STATE);
+DeepSleep deepSleep(STATE);
 CLEDController &ledController = FastLED.addLeds<WS2812B, PIN_NEOPIXEL, GRB>(leds, 1);
 void setup()
 {
@@ -46,21 +49,11 @@ void setup()
   FastLED.setMaxPowerInVoltsAndMilliamps(4, 2000);
   FastLED.setBrightness(50);
 
-  float batteryPercent = printBattery();
-
-  // set 0 to numLeds based on percent to green
-  int numLeds = floor(NUM_LEDS / 2 * batteryPercent / 100.0f);
-
-  fill_solid(STATE.leds, numLeds, CRGB::Green);
-  // set onboard led to hue from green to red based on percent
-  fill_solid(leds, 1, CHSV(map(batteryPercent, 0, 100, 120, 0), 255, 255));
-  FastLED.show();
-  delay(1000);
-  FastLED.clear();
-  FastLED.show();
+  deepSleep.init();
   // meshService.init();
   std::vector<Animation *> animations{
-      new LarsonScanner(STATE, NUM_LEDS, 30, CRGB::Red, CRGB::Black),
+      new LarsonScanner(STATE, NUM_LEDS, 30, CRGB::Purple, CRGB::Black),
+      new PhysicalAnimation(STATE, NUM_LEDS, 30, CRGB::Blue, CRGB::Black),
       new AccelerationColorAnimation(STATE, NUM_LEDS, 25),
       new StaticMapAnimation(STATE, MESH, NUM_LEDS, 30),
       new StaticMapAnimation(STATE, MANDELBULB, NUM_LEDS, 30),
@@ -77,7 +70,7 @@ void setup()
       new BlinkAnimation(STATE, NUM_LEDS, 30, CRGB::Red, CRGB::Black, 500, 500),
       new RainbowAnimation(STATE, NUM_LEDS, 30, 2),
       new BlinkAnimation(STATE, NUM_LEDS, 1, CRGB::Blue, CRGB::Black, 100, 200)};
-  STATE.init(animations, strip);
+  STATE.init(animations);
   STATE.currentAnimation->init();
   buttonService.init();
   esp_sleep_enable_ext0_wakeup(GPIO_NUM_6, 0); // 1 = High, 0 = Low
@@ -95,13 +88,7 @@ void sysTick()
 
 void batteryTick()
 {
-  float batteryPercent = getBattery();
-  float rate = chargeRate();
-
-  ledController.clearLeds(1);
-  // set onboard led to hue from green to red based on percent
-  fill_solid(leds, 1, CHSV(map(batteryPercent, 0, 100, 0, 120), 255, 100));
-  ledController.showLeds();
+  deepSleep.tick();
 }
 
 void eventsTick()
@@ -116,7 +103,7 @@ void animationCallback()
 
 Task sys(TASK_IMMEDIATE, TASK_FOREVER, &sysTick, &SYSTEM_SCHEDULER, true);
 Task events(150 * TASK_MILLISECOND, TASK_FOREVER, &eventsTick, &SYSTEM_SCHEDULER, true);
-Task batteryTicker(500 * TASK_MILLISECOND, TASK_FOREVER, &batteryTick, &SYSTEM_SCHEDULER, true);
+Task batteryTicker(1 * TASK_SECOND, TASK_FOREVER, &batteryTick, &SYSTEM_SCHEDULER, true);
 
 Task animation(TASK_IMMEDIATE, TASK_FOREVER, &animationCallback, &ANIMATION_SCHEDULER, true);
 

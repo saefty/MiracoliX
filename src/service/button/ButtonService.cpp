@@ -28,14 +28,8 @@ void invokePowerOff()
 
 void ButtonService::powerOff()
 {
-    Serial.println("Going to sleep now");
-    digitalWrite(LED_BUILTIN, HIGH);
 
-    FastLED.clear();
-    FastLED.show();
-    delay(3000);
-    esp_deep_sleep_start();
-    delay(10000);
+    _state.gEM.queueEvent(EventManager::kEventMenu9, 1);
 }
 
 void invokeNext()

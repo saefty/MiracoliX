@@ -20,7 +20,7 @@ public:
     virtual void init()
     {
         state.gEM.addListener(EventManager::kEventUser0, &(*this));
-
+        FastLED.setBrightness(30);
         FastLED.clear();
         FastLED.show();
     };

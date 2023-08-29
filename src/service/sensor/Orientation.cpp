@@ -87,6 +87,11 @@ void Orientation::updateOrientation()
     _state.acceleration.x = acceleration.x();
     _state.acceleration.y = acceleration.y();
     _state.acceleration.z = acceleration.z();
+
+    imu::Vector<3> gravity = _bno.getVector(Adafruit_BNO055::VECTOR_ACCELEROMETER);
+    _state.gravitationAcceleration.x = gravity.x();
+    _state.gravitationAcceleration.y = gravity.y();
+    _state.gravitationAcceleration.z = gravity.z();
 }
 
 void Orientation::storeCalibrationData()
