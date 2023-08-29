@@ -5,6 +5,12 @@
 #ifndef StaticMapAnimation_h
 #define StaticMapAnimation_h
 
+enum MapType
+{
+    MESH,
+    MANDELBULB
+};
+
 class StaticMapAnimation : public Animation
 {
 private:
@@ -16,10 +22,26 @@ private:
     CRGB matrix[40][40][40];
 
 public:
-    StaticMapAnimation(MiracoliState &state, int numLeds, int frameRate)
+    StaticMapAnimation(MiracoliState &state, MapType type, int numLeds, int frameRate)
         : Animation(state, numLeds, frameRate), angle(0)
     {
 
+        switch (type)
+        {
+        case MESH:
+            mesh();
+            break;
+        case MANDELBULB:
+            mandelbulb();
+            break;
+        default:
+            break;
+        }
+        Serial.printf("sizeof(matrix):  %d", sizeof(matrix));
+    }
+
+    void mesh()
+    {
         for (int z = 0; z < 40; z++)
         {
             for (int y = 0; y < 40; y++)
@@ -46,7 +68,55 @@ public:
                 }
             }
         }
-        Serial.printf("sizeof(matrix):  %d", sizeof(matrix));
+    }
+
+    void mandelbulb()
+    {
+        int vortexSize = 10; // Size of the vortex
+        int centerX = 40 / 2;
+        int centerY = 40 / 2;
+        int centerZ = 40 / 2;
+
+        float rotationSpeed = 0.001; // Adjust this to control rotation speed
+        float angle = rotationSpeed * millis();
+
+        for (int z = 0; z < 40; z++)
+        {
+            for (int y = 0; y < 40; y++)
+            {
+                for (int x = 0; x < 40; x++)
+                {
+                    // Calculate rotated coordinates
+                    float dx = x - centerX;
+                    float dy = y - centerY;
+                    float dz = z - centerZ;
+                    float rotatedX = dx * cos(angle) - dz * sin(angle);
+                    float rotatedZ = dx * sin(angle) + dz * cos(angle);
+
+                    // Calculate distance from the rotated center of the vortex
+                    float distance = sqrt(rotatedX * rotatedX + dy * dy + rotatedZ * rotatedZ);
+
+                    // Map distance to a color index (0 to vortexSize-1)
+                    int colorIndex = int((distance / float(vortexSize)) * 255) % vortexSize;
+
+                    // Calculate plasma value using sinusoidal functions
+                    byte value = sin8(rotatedX * 4) + sin8(y * 4 + z * 4) + sin8(rotatedX * 4 + y * 4 + z * 4) / 8;
+
+                    // Map plasma value to CRGB color
+                    CRGB color = CHSV(value, 255, 255);
+
+                    // Set the vortex colors
+                    if (colorIndex < vortexSize)
+                    {
+                        matrix[x][y][z] = color;
+                    }
+                    else
+                    {
+                        matrix[x][y][z] = CRGB::Black;
+                    }
+                }
+            }
+        }
     }
 
     virtual void operator()(int eventCode, int eventParam) override
@@ -93,7 +163,7 @@ public:
             int limitedX = abs(cartesianX) % 39;
             int limitedY = abs(cartesianY) % 39;
             int limitedZ = abs(cartesianZ) % 39;
-            CRGB clr = matrix[limitedX][limitedZ][limitedY];
+            CRGB clr = matrix[limitedY][limitedX][limitedZ];
             mutateBothSides(numLeds, i, clr);
         }
         FastLED.show();

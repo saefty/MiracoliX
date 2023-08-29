@@ -48,6 +48,7 @@ public:
     };
     void tick() override
     {
+        syncAcceleration(5);
         if (!timing.shouldUpdate())
         {
             return;

@@ -54,16 +54,18 @@ void ButtonService::next()
 
     Serial.println("Next animation");
     _state.currentAnimation->stop();
-    int nextIndex = (_state.currentAnimationIndex.load() + 1) % _state.animations->size();
+    int nextIndex = (_state.currentAnimationIndex.load() + 1) % _state.animations.size();
+    Serial.printf("Next index: %d\n", nextIndex);
 
-    Serial.println(nextIndex);
     _state.currentAnimationIndex.exchange(nextIndex);
-    _state.currentAnimation = _state.animations->at(nextIndex);
+    _state.currentAnimation = _state.animations.at(nextIndex);
+    Serial.println("Next animation set");
 
     _state.currentAnimation->init();
+    Serial.println("Next animation init");
     _state.pref.putInt("index", _state.currentAnimationIndex.load());
     _state.pref.end();
-    Serial.println(_state.currentAnimationIndex.load());
+    Serial.println("Next animation stored");
 }
 
 void ButtonService::previous()
@@ -72,11 +74,11 @@ void ButtonService::previous()
 
     Serial.println("Next animation");
     _state.currentAnimation->stop();
-    int nextIndex = (_state.currentAnimationIndex.load() - 1) % _state.animations->size();
+    int nextIndex = (_state.currentAnimationIndex.load() - 1) % _state.animations.size();
 
     Serial.println(nextIndex);
     _state.currentAnimationIndex.exchange(nextIndex);
-    _state.currentAnimation = _state.animations->at(nextIndex);
+    _state.currentAnimation = _state.animations.at(nextIndex);
 
     _state.currentAnimation->init();
     _state.pref.putInt("index", _state.currentAnimationIndex.load());

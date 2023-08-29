@@ -7,4 +7,6 @@
 #include "SquareAnimation.h"
 #include "FireAnimation.h"
 
+#include "LarsonScanner.h"
+#include "AccelerationColorAnimation.h"
 #include "StaticMapAnimation.h"

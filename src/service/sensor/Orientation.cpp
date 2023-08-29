@@ -15,7 +15,8 @@ void Orientation::init()
     {
         /* There was a problem detecting the BNO055 ... check your connections */
         Serial.print("Ooops, no BNO055 detected ... Check your wiring or I2C ADDR!");
-        while (1);
+        while (1)
+            ;
     }
     int eeAddress = 0;
     long bnoID;
@@ -29,9 +30,9 @@ void Orientation::init()
     sensor_t sensor;
 
     /*
-    *  Look for the sensor's unique ID at the beginning oF EEPROM.
-    *  This isn't foolproof, but it's better than nothing.
-    */
+     *  Look for the sensor's unique ID at the beginning oF EEPROM.
+     *  This isn't foolproof, but it's better than nothing.
+     */
     _bno.getSensor(&sensor);
 
     Serial.printf("Sensor ID: %d\n, mem=%d", sensor.sensor_id, bnoID);
@@ -69,7 +70,7 @@ void Orientation::tick()
     _bno.getCalibration(&system, &gyro, &accel, &mag);
     int sum = gyro + accel + mag;
     // when calibration is done emit event
-    if (_lastCalibrationStatus <  sum && sum > 5)
+    if (_lastCalibrationStatus < sum && sum > 5)
     {
         _lastCalibrationStatus = sum;
         displayCalibrationData();
@@ -81,8 +82,11 @@ void Orientation::updateOrientation()
 {
     sensors_event_t event;
     _bno.getEvent(&event);
+    imu::Vector<3> acceleration = _bno.getVector(Adafruit_BNO055::VECTOR_LINEARACCEL);
     _state.orientation = event.orientation;
-    _state.acceleration = event.acceleration;
+    _state.acceleration.x = acceleration.x();
+    _state.acceleration.y = acceleration.y();
+    _state.acceleration.z = acceleration.z();
 }
 
 void Orientation::storeCalibrationData()
@@ -95,7 +99,6 @@ void Orientation::storeCalibrationData()
 
     adafruit_bno055_offsets_t calibrationData;
     sensor_t sensor;
-
 
     Serial.println("\nCalibrated!");
     Serial.println("--------------------------------");
@@ -120,7 +123,6 @@ void Orientation::storeCalibrationData()
 
     Serial.println("\n--------------------------------\n");
 }
-
 
 void Orientation::operator()(int eventCode, int eventParam)
 {

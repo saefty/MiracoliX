@@ -44,5 +44,12 @@ public:
         this->frameRate = frameRate;
         frameInterval = 1000 / frameRate;
     }
+
+
+    void setFrameInterval(long frameInterval)
+    {
+        this->frameInterval = frameInterval;
+        frameRate = 1000 / frameInterval;
+    }
 };
 #endif

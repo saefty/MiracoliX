@@ -47,6 +47,17 @@ public:
         state.leds[sideAIndex] = state.leds[oppositeIndexB] = color;
     }
 
+    virtual void syncAcceleration(long minInterval = 10)
+    {
+        float acceleration = sqrt(state.acceleration.x * state.acceleration.x +
+                                  state.acceleration.y * state.acceleration.y +
+                                  state.acceleration.z * state.acceleration.z);
+
+        // Calculate animation interval based on acceleration
+        unsigned long animationInterval = max(map(acceleration * 2, 0, 40, 70, 20), minInterval); // Adjust the mapping as needed
+        timing.setFrameInterval(animationInterval);
+    }
+
     // Rotate a vector around the x-axis
     sensors_vec_t rotateX(const sensors_vec_t &v, double angle)
     {

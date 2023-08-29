@@ -16,6 +16,7 @@ public:
 
     void tick() override
     {
+        syncAcceleration();
         if (timing.shouldUpdate())
         {
             fill_rainbow(state.leds, numLeds, hue, 255 / numLeds);
