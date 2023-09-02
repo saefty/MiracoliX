@@ -18,6 +18,7 @@ class DeepSleep : public EventListener
 {
 private:
     MiracoliState &_state;
+    unsigned long lastUpdateTime = 0;
     float currentChargeRate = -100;
     float currentChargePercentage = 100;
     float currentCellVoltage = 100;
@@ -52,7 +53,6 @@ private:
                 Serial.print("Thermistor B = ");
                 Serial.println(lc.getThermistorB());
                 lc.setPackSize(LC709203F_APA_2000MAH);
-                lc.setAlarmVoltage(3.8);
             }
             // found max17048!
         }
@@ -68,6 +68,7 @@ private:
 public:
     DeepSleep(MiracoliState &state) : _state(state)
     {
+        _state.gEM.addListener(EventManager::kEventUser1, this);
         _state.gEM.addListener(EventManager::kEventMenu7, this);
         _state.gEM.addListener(EventManager::kEventMenu8, this);
         _state.gEM.addListener(EventManager::kEventMenu9, this);
@@ -81,19 +82,31 @@ public:
     void update()
     {
         this->currentChargePercentage = getBattery();
-        this->currentChargeRate = chargeRate();
-        float cellVoltage = getVoltage();
-        Serial.printf("diff: %f\n", abs(cellVoltage - currentCellVoltage));
-        if (abs(cellVoltage - currentCellVoltage) > 0.15 && millis() > 4000)
+        float newCellVoltage = getVoltage();
+        float newChargeRate = chargeRate();
+        float voltageDiff = abs(newCellVoltage - this->currentCellVoltage);
+        float chargeDiff = abs(newChargeRate - this->currentChargeRate);
+        unsigned long timediff = millis() - lastUpdateTime;
+        if (timediff > 10000)
         {
-            if (addr0x36)
+            lastUpdateTime = millis();
+            if (voltageDiff > 0.14 && timediff > 4000 || newChargeRate >= 0 && timediff > 8000)
             {
-                maxlipo.reset();
+                if (addr0x36)
+                {
+                    maxlipo.reset();
+                }
+                Serial.println("Voltage changed, reseting");
             }
-            Serial.println("Voltage changed, reseting");
+            _state.gEM.queueEvent(1337, currentChargePercentage);
         }
-        this->currentCellVoltage = cellVoltage;
+        Serial.printf("voltageDiff: %f\n", voltageDiff);
+        Serial.printf("chargeDiff: %f\n", chargeDiff);
+
+        this->currentCellVoltage = newCellVoltage;
+        this->currentChargeRate = newChargeRate;
     }
+
     void tick()
     {
         update();
@@ -103,6 +116,11 @@ public:
     virtual void operator()(int eventCode, int eventParam)
     {
 
+        if (eventCode == EventManager::kEventUser1)
+        {
+            maxlipo.reset();
+            return;
+        }
         if (eventCode == EventManager::kEventMenu8)
         {
 
@@ -162,7 +180,7 @@ public:
 
     bool isCharging()
     {
-        return this->currentChargePercentage < 99.8f && this->currentChargeRate > -4.1 && this->currentChargeRate < -3.65 && millis() > 4000;
+        return this->currentChargePercentage < 99.8f && this->currentChargeRate > -4.0 && this->currentChargeRate < -3.6 && millis() > 4000;
     }
 
     float getBattery()
@@ -219,6 +237,7 @@ public:
 
     float getVoltage()
     {
+
         if (addr0x36 == true)
         {
             return maxlipo.cellVoltage();

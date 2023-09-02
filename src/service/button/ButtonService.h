@@ -3,6 +3,7 @@
 #include <memory> // For std::unique_ptr
 #include <OneButton.h>
 #include <TaskSchedulerDeclarations.h>
+#include <EventManager.h>
 #include "../MiracoliState.h"
 #include "../animation/Animation.h"
 
@@ -14,13 +15,15 @@ void invokeNext();
 void invokePrevious();
 void invokeEvent();
 
-class ButtonService
+class ButtonService : public EventListener
 {
 private:
     MiracoliState &_state;
     OneButton _mainButton;
     OneButton _meshButton;
     OneButton _modeButton;
+
+    virtual void operator()(int eventCode, int eventParam);
 
 public:
     ~ButtonService() = default;

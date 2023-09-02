@@ -15,6 +15,12 @@ void ButtonService::init()
     pinMode(6, INPUT_PULLUP);  // config GPIO21 as input pin and enable the internal pull-up resistor
     pinMode(9, INPUT_PULLUP);  // config GPIO21 as input pin and enable the internal pull-up resistor
     pinMode(10, INPUT_PULLUP); // config GPIO21 as input pin and enable the internal pull-up resistor
+
+    _state.gEM.addListener(EventManager::kEventAnalog0, this);
+    _state.gEM.addListener(EventManager::kEventAnalog1, this);
+    _state.gEM.addListener(EventManager::kEventAnalog3, this);
+    _state.gEM.addListener(EventManager::kEventAnalog4, this);
+    _state.gEM.addListener(EventManager::kEventAnalog5, this);
     _mainButton.attachDuringLongPress(invokePowerOff);
     _mainButton.attachClick(invokeNext);
     _mainButton.attachDoubleClick(invokePrevious);
@@ -89,6 +95,7 @@ void ButtonService::toggleEvent()
 {
     Serial.println("Toggle event");
     _state.gEM.queueEvent(EventManager::kEventUser0, 0);
+    _state.gEM.queueEvent(EventManager::kEventUser1, 0);
 }
 
 void ButtonService::tick()
@@ -96,4 +103,25 @@ void ButtonService::tick()
     _mainButton.tick();
     _meshButton.tick();
     _modeButton.tick();
+}
+
+void ButtonService::operator()(int eventCode, int eventParam)
+{
+    Serial.printf("Button event: %d\n", eventCode);
+    if (eventCode == EventManager::kEventAnalog0)
+    {
+        next();
+    }
+    else if (eventCode == EventManager::kEventAnalog1)
+    {
+        previous();
+    }
+    else if (eventCode == EventManager::kEventAnalog2)
+    {
+        toggleEvent();
+    }
+    else if (eventCode == EventManager::kEventAnalog5)
+    {
+        powerOff();
+    }
 }

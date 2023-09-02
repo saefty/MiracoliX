@@ -14,6 +14,7 @@
 
 #include "service/sensor/Orientation.h"
 #include "service/sensor/DeepSleep.h"
+#include "service/ble/BLEController.h"
 
 #define NUM_LEDS 35 * 2
 #define LED_OFFSET = 2
@@ -36,6 +37,7 @@ ButtonService &buttonService = ButtonService::getInstance(6, 9, 10, STATE);
 
 Orientation bno(STATE);
 DeepSleep deepSleep(STATE);
+BLEController bleController(STATE);
 CLEDController &ledController = FastLED.addLeds<WS2812B, PIN_NEOPIXEL, GRB>(leds, 1);
 void setup()
 {
@@ -76,6 +78,7 @@ void setup()
   esp_sleep_enable_ext0_wakeup(GPIO_NUM_6, 0); // 1 = High, 0 = Low
 
   bno.init();
+  bleController.beginBLE();
   Serial.println("Starting up done");
 }
 
@@ -103,7 +106,7 @@ void animationCallback()
 
 Task sys(TASK_IMMEDIATE, TASK_FOREVER, &sysTick, &SYSTEM_SCHEDULER, true);
 Task events(150 * TASK_MILLISECOND, TASK_FOREVER, &eventsTick, &SYSTEM_SCHEDULER, true);
-Task batteryTicker(1 * TASK_SECOND, TASK_FOREVER, &batteryTick, &SYSTEM_SCHEDULER, true);
+Task batteryTicker(2 * TASK_SECOND, TASK_FOREVER, &batteryTick, &SYSTEM_SCHEDULER, true);
 
 Task animation(TASK_IMMEDIATE, TASK_FOREVER, &animationCallback, &ANIMATION_SCHEDULER, true);
 
