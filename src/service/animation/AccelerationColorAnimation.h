@@ -8,9 +8,9 @@
 class AccelerationColorAnimation : public Animation
 {
 private:
-    CRGBPalette256 colorPalette = CRGBPalette256(CRGB::Blue, CRGB::Purple, CRGB::Aqua, CRGB::Orchid); // Use any built-in palette or define your ow
+    CRGBPalette16 colorPalette; // Use any built-in palette or define your ow
 public:
-    AccelerationColorAnimation(MiracoliState &state, int numLeds, int frameRate) : Animation(state, numLeds, frameRate) {}
+    AccelerationColorAnimation(MiracoliState &state, int numLeds, int frameRate, CRGBPalette16 colorPalette = CRGBPalette16(CRGB::Blue, CRGB::Purple, CRGB::Aqua, CRGB::Orchid)) : Animation(state, numLeds, frameRate), colorPalette(colorPalette) {}
 
     void tick() override
     {

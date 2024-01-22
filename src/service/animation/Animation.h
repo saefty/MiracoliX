@@ -20,7 +20,6 @@ public:
     virtual void init()
     {
         state.gEM.addListener(EventManager::kEventUser0, &(*this));
-        FastLED.setBrightness(30);
         FastLED.clear();
         FastLED.show();
     };
@@ -47,15 +46,16 @@ public:
         state.leds[sideAIndex] = state.leds[oppositeIndexB] = color;
     }
 
-    virtual void syncAcceleration(long minInterval = 10)
+    virtual float syncAcceleration(long minInterval = 10, float scaleAcceleration = 2)
     {
         float acceleration = sqrt(state.acceleration.x * state.acceleration.x +
                                   state.acceleration.y * state.acceleration.y +
-                                  state.acceleration.z * state.acceleration.z);
+                                  state.acceleration.z * state.acceleration.z) * scaleAcceleration;
 
         // Calculate animation interval based on acceleration
-        unsigned long animationInterval = max(map(acceleration * 2, 0, 40, 70, 20), minInterval); // Adjust the mapping as needed
+        unsigned long animationInterval = max(map(acceleration, 0, 40, 70, 20), minInterval); // Adjust the mapping as needed
         timing.setFrameInterval(animationInterval);
+        return acceleration;
     }
 
     // Rotate a vector around the x-axis

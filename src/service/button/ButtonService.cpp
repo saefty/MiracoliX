@@ -63,14 +63,10 @@ void ButtonService::next()
 
     _state.currentAnimation->init();
     Serial.println("Next animation init");
-    _state.pref.putInt("index", _state.currentAnimationIndex.load());
-    _state.pref.end();
-    Serial.println("Next animation stored");
 }
 
 void ButtonService::previous()
 {
-    _state.pref.begin("miracoli", false);
 
     Serial.println("Next animation");
     _state.currentAnimation->stop();
@@ -79,11 +75,10 @@ void ButtonService::previous()
     Serial.println(nextIndex);
     _state.currentAnimationIndex.exchange(nextIndex);
     _state.currentAnimation = _state.animations.at(nextIndex);
+    Serial.println("Next animation set");
 
     _state.currentAnimation->init();
-    _state.pref.putInt("index", _state.currentAnimationIndex.load());
-    _state.pref.end();
-    Serial.println(_state.currentAnimationIndex.load());
+    Serial.println("Next animation init");
 }
 
 void invokeEvent()

@@ -123,13 +123,14 @@ public:
         }
         if (eventCode == EventManager::kEventMenu8)
         {
-
+            /*
             if (isCharging())
             {
                 Serial.println("Charging going to deep sleep");
                 _state.gEM.queueEvent(EventManager::kEventMenu9, 0);
             }
             return;
+            */
         }
         else if (eventCode == EventManager::kEventMenu9)
         {
@@ -141,6 +142,7 @@ public:
             int percent = this->currentChargePercentage;
             int leds = map(percent, 0, 100, 0, middle);
             FastLED.clear();
+            FastLED.setBrightness(4);
             for (int i = 0; i < leds; i++)
             {
                 _state.leds[i] = CRGB::Green;
@@ -155,6 +157,11 @@ public:
                 delay(30);
                 FastLED.show();
             }
+            _state.pref.begin("miracoli", false);
+            _state.pref.putInt("index", _state.currentAnimationIndex.load());
+            _state.pref.end();
+            Serial.printf("Stored animation index: ");
+            Serial.println(_state.currentAnimationIndex.load());
             delay(4000);
             update();
             delay(500);
@@ -164,7 +171,8 @@ public:
             delay(500);
             update();
             delay(1000);
-            FastLED.clear();
+            FastLED.setBrightness(0);
+            FastLED.clear(true);
             FastLED.show();
             if (!isCharging() && eventParam != 1)
             {
@@ -172,7 +180,6 @@ public:
                 digitalWrite(LED_BUILTIN, LOW);
                 return;
             }
-            delay(1000);
             esp_deep_sleep_start();
             delay(10000);
         }

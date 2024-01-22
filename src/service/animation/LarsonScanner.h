@@ -7,6 +7,10 @@
 class LarsonScanner : public Animation
 {
 private:
+    CRGBPalette256 palette;    // New palette variable
+    int cycleCount = 0;        // To track the number of full cycles
+    int currentColorIndex = 0; // To determine which color from the palette to use
+
     CRGB colorOn;
     CRGB colorOff;
     unsigned long onTime;
@@ -17,20 +21,19 @@ private:
     unsigned long animationInterval = 150;
 
 public:
-    LarsonScanner(MiracoliState &state, int numLeds, int frameRate, CRGB colorOn, CRGB colorOff)
-        : Animation(state, numLeds, frameRate)
+    LarsonScanner(MiracoliState &state, int numLeds, int frameRate, CRGBPalette256 palette)
+        : Animation(state, numLeds, frameRate), palette(palette)
     {
-        this->colorOn = colorOn;
-        this->colorOff = colorOff;
+        this->colorOn = ColorFromPalette(palette, currentColorIndex); // Initializing colorOn from palette
+        this->colorOff = CRGB::Black;                                 // Assuming you still want the off color to be black
     }
 
     void tick() override
     {
-        FastLED.setBrightness(150);
         unsigned long currentMillis = millis();
         int middle = numLeds / 2;
         int scannerWidth = 5; // Width of the scanner in pixels
-      
+
         syncAcceleration(5);
         if (timing.shouldUpdate())
         {
@@ -71,6 +74,15 @@ public:
                 if (scannerPosition <= 0)
                 {
                     forward = true;
+                    cycleCount++;        // Increment the cycle count
+                    if (cycleCount == 2) // If 2 full cycles are completed
+                    {
+                        cycleCount = 0;           // Reset cycle count
+                        currentColorIndex += 6;   // Move to the next color in the palette
+                        currentColorIndex %= 256; // Ensure we don't go out of bounds
+
+                        colorOn = ColorFromPalette(palette, currentColorIndex); // Update the colorOn
+                    }
                 }
             }
         }

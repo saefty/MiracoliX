@@ -15,9 +15,10 @@ void Orientation::init()
     {
         /* There was a problem detecting the BNO055 ... check your connections */
         Serial.print("Ooops, no BNO055 detected ... Check your wiring or I2C ADDR!");
-        while (1)
-            ;
+        enabled = false;
+        return;
     }
+    enabled = true;
     int eeAddress = 0;
     long bnoID;
     bool foundCalib = false;
@@ -64,6 +65,10 @@ void Orientation::init()
 
 void Orientation::tick()
 {
+    if (!enabled)
+    {
+        return;
+    }
     updateOrientation();
     uint8_t system, gyro, accel, mag;
     system = gyro = accel = mag = 0;
@@ -80,6 +85,11 @@ void Orientation::tick()
 
 void Orientation::updateOrientation()
 {
+    if (!enabled)
+    {
+        return;
+    }
+
     sensors_event_t event;
     _bno.getEvent(&event);
     imu::Vector<3> acceleration = _bno.getVector(Adafruit_BNO055::VECTOR_LINEARACCEL);
@@ -131,12 +141,21 @@ void Orientation::storeCalibrationData()
 
 void Orientation::operator()(int eventCode, int eventParam)
 {
+    if (!enabled)
+    {
+        return;
+    }
+
     Serial.println("Store Calibration event");
     storeCalibrationData();
 }
 
 void Orientation::displayCalibrationData()
 {
+    if (!enabled)
+    {
+        return;
+    }
     /* Get the four calibration values (0..3) */
     /* Any sensor data reporting 0 should be ignored, */
     /* 3 means 'fully calibrated" */

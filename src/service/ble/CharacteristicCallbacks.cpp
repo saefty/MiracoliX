@@ -1,3 +1,4 @@
+
 #include "CharacteristicCallbacks.h"
 
 CharacteristicCallbacks::CharacteristicCallbacks(BLEController *controller) : bleController(controller) {}

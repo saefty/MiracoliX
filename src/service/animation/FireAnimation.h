@@ -17,8 +17,8 @@ private:
     unsigned long explodeUntil = 0;
 
 public:
-    FireAnimation(MiracoliState &state, int numLeds, int frameRate, CRGBPalette16 firePalette, int moveSpeed = 1)
-        : Animation(state, numLeds, frameRate), currentPalette(firePalette), moveSpeed(moveSpeed), direction(moveSpeed > 0) {}
+    FireAnimation(MiracoliState &state, int numLeds, CRGBPalette16 firePalette, int moveSpeed = 1)
+        : Animation(state, numLeds, 30), currentPalette(firePalette), moveSpeed(moveSpeed), direction(moveSpeed > 0) {}
 
     virtual void operator()(int eventCode, int eventParam) override
     {
@@ -48,8 +48,7 @@ public:
     };
     void tick() override
     {
-        syncAcceleration(5);
-        FastLED.setBrightness(80);
+        float acceleration = syncAcceleration(6, 2.1);
         if (!timing.shouldUpdate())
         {
             return;
@@ -65,7 +64,7 @@ public:
         }
 
         // Sparking effect
-        if (random8() < sparking)
+        if (random8() < sparking + acceleration/1000.0)
         {
             int spark = random16(numLeds);
             state.leds[spark] = ColorFromPalette(currentPalette, random8(), 255, NOBLEND);

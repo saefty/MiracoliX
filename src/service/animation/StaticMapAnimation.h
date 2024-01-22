@@ -18,12 +18,12 @@ private:
     double roation = 0.0;
     bool tilt = false;
     TBlendType currentBlending = LINEARBLEND;
-    CRGBPalette16 currentPalette = RainbowColors_p;
+    CRGBPalette16 currentPalette;
     CRGB matrix[40][40][40];
 
 public:
-    StaticMapAnimation(MiracoliState &state, MapType type, int numLeds, int frameRate)
-        : Animation(state, numLeds, frameRate), angle(0)
+    StaticMapAnimation(MiracoliState &state, MapType type, int numLeds, int frameRate, CRGBPalette16 currentPalette = RainbowColors_p)
+        : Animation(state, numLeds, frameRate), angle(0), currentPalette(currentPalette)
     {
 
         switch (type)
@@ -103,8 +103,8 @@ public:
                     byte value = sin8(rotatedX * 4) + sin8(y * 4 + z * 4) + sin8(rotatedX * 4 + y * 4 + z * 4) / 8;
 
                     // Map plasma value to CRGB color
-                    CRGB color = CHSV(value, 255, 255);
-
+                    CRGB color = ColorFromPalette(currentPalette, value);
+                    
                     // Set the vortex colors
                     if (colorIndex < vortexSize)
                     {

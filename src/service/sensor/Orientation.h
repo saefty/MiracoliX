@@ -14,6 +14,7 @@ private:
     MiracoliState &_state;
     Adafruit_BNO055 _bno;
     int _lastCalibrationStatus = 0;
+    bool enabled = false;
 
 public:
     Orientation(MiracoliState &state);

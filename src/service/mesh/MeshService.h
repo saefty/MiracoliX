@@ -1,5 +1,5 @@
 #pragma once
-
+/*
 #include <painlessMesh.h>
 #include <TaskSchedulerDeclarations.h>
 
@@ -24,3 +24,4 @@ public:
 };
 
 #endif
+*/
