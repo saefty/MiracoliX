@@ -17,8 +17,8 @@ private:
     unsigned long explodeUntil = 0;
 
 public:
-    FireAnimation(MiracoliState &state, int numLeds, CRGBPalette16 firePalette, int moveSpeed = 1)
-        : Animation(state, numLeds, 30), currentPalette(firePalette), moveSpeed(moveSpeed), direction(moveSpeed > 0) {}
+    FireAnimation(MiracoliState &state, CRGBPalette16 firePalette, int moveSpeed = 1)
+        : Animation(state, 30), currentPalette(firePalette), moveSpeed(moveSpeed), direction(moveSpeed > 0) {}
 
     virtual void operator()(int eventCode, int eventParam) override
     {
@@ -54,21 +54,21 @@ public:
             return;
         }
         
-        int middle = floor(numLeds / 4.0f);
+        int middle = floor(state.numLeds / 4.0f);
 
         // Cool down every cycle
         for (int i = -middle; i < middle; i++)
         {
             state.leds[middle + i].fadeToBlackBy(cooling);
-            state.leds[oppositeIndexB(numLeds, middle + i)].fadeToBlackBy(cooling);
+            state.leds[oppositeIndexB(state.numLeds, middle + i)].fadeToBlackBy(cooling);
         }
 
         // Sparking effect
         if (random8() < sparking + acceleration/1000.0)
         {
-            int spark = random16(numLeds);
+            int spark = random16(state.numLeds);
             state.leds[spark] = ColorFromPalette(currentPalette, random8(), 255, NOBLEND);
-            state.leds[oppositeIndexB(numLeds, spark)] = ColorFromPalette(currentPalette, random8(), 255, NOBLEND);
+            state.leds[oppositeIndexB(state.numLeds, spark)] = ColorFromPalette(currentPalette, random8(), 255, NOBLEND);
         }
 
         // Move the fire effect from the middle to the end
@@ -79,8 +79,8 @@ public:
                 state.leds[middle + i] = state.leds[middle + i + moveSpeed];
                 state.leds[middle - i] = state.leds[middle + i - moveSpeed];
 
-                state.leds[oppositeIndexB(numLeds, middle + i)] = state.leds[oppositeIndexB(numLeds, middle + i + moveSpeed)];
-                state.leds[oppositeIndexB(numLeds, middle - i)] = state.leds[oppositeIndexB(numLeds, middle + i - moveSpeed)];
+                state.leds[oppositeIndexB(state.numLeds, middle + i)] = state.leds[oppositeIndexB(state.numLeds, middle + i + moveSpeed)];
+                state.leds[oppositeIndexB(state.numLeds, middle - i)] = state.leds[oppositeIndexB(state.numLeds, middle + i - moveSpeed)];
             }
         else
         {
@@ -89,8 +89,8 @@ public:
                 state.leds[middle - i] = state.leds[middle + i + abs(moveSpeed)];
                 state.leds[middle + i] = state.leds[middle + i - abs(moveSpeed)];
 
-                state.leds[oppositeIndexB(numLeds, middle - i)] = state.leds[oppositeIndexB(numLeds, middle + i + abs(moveSpeed))];
-                state.leds[oppositeIndexB(numLeds, middle + i)] = state.leds[oppositeIndexB(numLeds, middle + i - abs(moveSpeed))];
+                state.leds[oppositeIndexB(state.numLeds, middle - i)] = state.leds[oppositeIndexB(state.numLeds, middle + i + abs(moveSpeed))];
+                state.leds[oppositeIndexB(state.numLeds, middle + i)] = state.leds[oppositeIndexB(state.numLeds, middle + i - abs(moveSpeed))];
             }
         }
 

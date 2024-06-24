@@ -15,8 +15,8 @@ private:
     bool isOn;
 
 public:
-    BlinkAnimation(MiracoliState &state, int numLeds, int frameRate, CRGB colorOn, CRGB colorOff, unsigned long onTime, unsigned long offTime)
-        : Animation(state, numLeds, frameRate) {
+    BlinkAnimation(MiracoliState &state,int frameRate, CRGB colorOn, CRGB colorOff, unsigned long onTime, unsigned long offTime)
+        : Animation(state, frameRate) {
             this->colorOn = colorOn;
             this->colorOff = colorOff;
             this->onTime = onTime;
@@ -33,14 +33,14 @@ public:
         {
             isOn = false;
             lastUpdateTime = currentTime;
-            fill_solid(state.leds, numLeds, colorOff);
+            fill_solid(state.leds, state.numLeds, colorOff);
             FastLED.show();
         }
         else if (!isOn && currentTime - lastUpdateTime >= offTime)
         {
             isOn = true;
             lastUpdateTime = currentTime;
-            fill_solid(state.leds, numLeds, colorOn);
+            fill_solid(state.leds, state.numLeds, colorOn);
             FastLED.show();
         }
     }

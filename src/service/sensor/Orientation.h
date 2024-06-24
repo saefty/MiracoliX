@@ -14,15 +14,15 @@ private:
     MiracoliState &_state;
     Adafruit_BNO055 _bno;
     int _lastCalibrationStatus = 0;
-    bool enabled = false;
+    bool enabled = true;
 
+    virtual void operator()(int eventCode, int eventParam);
 public:
     Orientation(MiracoliState &state);
     ~Orientation();
     void init();
     void tick();
 
-    void operator()(int eventCode, int eventParam);
     void storeCalibrationData();
     void displayCalibrationData();
     void updateOrientation();

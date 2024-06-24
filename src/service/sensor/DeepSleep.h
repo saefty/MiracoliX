@@ -6,7 +6,11 @@
 #include <EventManager.h>
 #include <Adafruit_MAX1704X.h>
 #include <Adafruit_LC709203F.h>
+
+#include "driver/i2c.h"
+
 #include "../MiracoliState.h"
+#include "driver/gpio.h"
 
 #ifndef DeepSleep_h
 #define DeepSleep_h
@@ -65,12 +69,35 @@ private:
         }
     }
 
+    void prepare_gpio_for_sleep()
+    {
+        return;
+        gpio_config_t io_conf;
+        // Disable interrupts
+        io_conf.intr_type = GPIO_INTR_DISABLE;
+        // Set as output mode
+        io_conf.mode = GPIO_MODE_OUTPUT;
+        // Bit mask of the pins that you want to set
+        io_conf.pin_bit_mask = GPIO_SEL_0 | GPIO_SEL_2 | GPIO_SEL_4; // specify all needed pins
+        // Disable pull-down mode
+        io_conf.pull_down_en = GPIO_PULLDOWN_DISABLE;
+        // Disable pull-up mode
+        io_conf.pull_up_en = GPIO_PULLUP_DISABLE;
+        // Configure GPIOs
+        gpio_config(&io_conf);
+
+        for (int gipo = 1; gipo != GPIO_NUM_MAX; gipo++)
+        {
+            gpio_num_t gipo_enum = static_cast<gpio_num_t>(gipo);
+            gpio_set_level(gipo_enum, 0);
+        }
+    }
+
 public:
     DeepSleep(MiracoliState &state) : _state(state)
     {
         _state.gEM.addListener(EventManager::kEventUser1, this);
         _state.gEM.addListener(EventManager::kEventMenu7, this);
-        _state.gEM.addListener(EventManager::kEventMenu8, this);
         _state.gEM.addListener(EventManager::kEventMenu9, this);
     };
 
@@ -110,7 +137,6 @@ public:
     void tick()
     {
         update();
-        (*this)(EventManager::kEventMenu8, 0);
     }
 
     virtual void operator()(int eventCode, int eventParam)
@@ -121,22 +147,12 @@ public:
             maxlipo.reset();
             return;
         }
-        if (eventCode == EventManager::kEventMenu8)
+        if (eventCode == EventManager::kEventMenu9)
         {
-            /*
-            if (isCharging())
-            {
-                Serial.println("Charging going to deep sleep");
-                _state.gEM.queueEvent(EventManager::kEventMenu9, 0);
-            }
-            return;
-            */
-        }
-        else if (eventCode == EventManager::kEventMenu9)
-        {
+            _state.gEM.queueEvent(EventManager::kEventMenu8, 1); // send orientation to deep sleep
             Serial.println("Going to sleep now");
             digitalWrite(LED_BUILTIN, HIGH);
-
+            delay(1000);
             int middle = _state.numLeds / 2;
             // show percentage on LEDs
             int percent = this->currentChargePercentage;
@@ -147,14 +163,14 @@ public:
             {
                 _state.leds[i] = CRGB::Green;
                 _state.leds[_state.numLeds - 1 - i] = CRGB::Green;
-                delay(30);
+                delay(25);
                 FastLED.show();
             }
             for (int i = leds; i < middle; i++)
             {
                 _state.leds[i] = CRGB::Red;
                 _state.leds[_state.numLeds - 1 - i] = CRGB::Red;
-                delay(30);
+                delay(25);
                 FastLED.show();
             }
             _state.pref.begin("miracoli", false);
@@ -162,7 +178,7 @@ public:
             _state.pref.end();
             Serial.printf("Stored animation index: ");
             Serial.println(_state.currentAnimationIndex.load());
-            delay(4000);
+            delay(1500);
             update();
             delay(500);
             update();
@@ -170,7 +186,7 @@ public:
             update();
             delay(500);
             update();
-            delay(1000);
+            delay(500);
             FastLED.setBrightness(0);
             FastLED.clear(true);
             FastLED.show();
@@ -180,8 +196,9 @@ public:
                 digitalWrite(LED_BUILTIN, LOW);
                 return;
             }
+            prepare_gpio_for_sleep();
+            delay(1000);
             esp_deep_sleep_start();
-            delay(10000);
         }
     };
 

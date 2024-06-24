@@ -22,8 +22,8 @@ private:
     CRGB matrix[40][40][40];
 
 public:
-    StaticMapAnimation(MiracoliState &state, MapType type, int numLeds, int frameRate, CRGBPalette16 currentPalette = RainbowColors_p)
-        : Animation(state, numLeds, frameRate), angle(0), currentPalette(currentPalette)
+    StaticMapAnimation(MiracoliState &state, MapType type, int frameRate, CRGBPalette16 currentPalette = RainbowColors_p)
+        : Animation(state, frameRate), angle(0), currentPalette(currentPalette)
     {
 
         switch (type)
@@ -154,7 +154,7 @@ public:
         // half rotation
 
         sensors_vec_t euler = state.orientation;
-        int middle = floor(numLeds / 2.0f);
+        int middle = floor(state.numLeds / 2.0f);
         for (int i = 0; i < middle; i++)
         {
             int cartesianX = polarToCartesianX(euler.x * PI / 180, euler.z * PI / 180, i);
@@ -164,7 +164,7 @@ public:
             int limitedY = abs(cartesianY) % 39;
             int limitedZ = abs(cartesianZ) % 39;
             CRGB clr = matrix[limitedY][limitedX][limitedZ];
-            mutateBothSides(numLeds, i, clr);
+            mutateBothSides(state.numLeds, i, clr);
         }
         FastLED.show();
     }

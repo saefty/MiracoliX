@@ -10,6 +10,8 @@ Orientation::~Orientation()
 
 void Orientation::init()
 {
+    _state.gEM.addListener(EventManager::kEventMenu8, this);
+
     /* Initialise the sensor */
     if (!_bno.begin())
     {
@@ -60,7 +62,6 @@ void Orientation::init()
         Serial.printf("Calibration: Sys=%d, Gyro=%d, Accel=%d, Mag=%d\n", system, gyro, accel, mag);
         _lastCalibrationStatus = gyro + accel + mag;
     }
-    _state.gEM.addListener(EventManager::kEventUser9, this);
 }
 
 void Orientation::tick()
@@ -79,7 +80,7 @@ void Orientation::tick()
     {
         _lastCalibrationStatus = sum;
         displayCalibrationData();
-        _state.gEM.queueEvent(EventManager::kEventUser9, 0);
+        _state.gEM.queueEvent(EventManager::kEventMenu8, 0);
     }
 }
 
@@ -141,13 +142,21 @@ void Orientation::storeCalibrationData()
 
 void Orientation::operator()(int eventCode, int eventParam)
 {
-    if (!enabled)
-    {
-        return;
-    }
 
-    Serial.println("Store Calibration event");
-    storeCalibrationData();
+    if (enabled)
+    {
+        Serial.println("Orientation event");
+        Serial.println("Store Calibration event");
+        storeCalibrationData();
+    }
+    
+
+    if (eventCode == EventManager::kEventMenu8 && eventParam == 1)
+    {
+        Serial.println("Enter suspended mode");
+        _bno.enterSuspendMode();
+        enabled = false;
+    }
 }
 
 void Orientation::displayCalibrationData()

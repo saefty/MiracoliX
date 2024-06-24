@@ -11,10 +11,9 @@
 class Animation : public EventListener
 {
 protected:
-    Animation(MiracoliState &state, int numLeds, int frameRate) : state(state), numLeds(numLeds), timing(TimingHelper(frameRate)) {}
+    Animation(MiracoliState &state, int frameRate) : state(state), timing(TimingHelper(frameRate)) {}
     MiracoliState &state;
     TimingHelper timing;
-    int numLeds;
 
 public:
     virtual void init()
@@ -39,8 +38,8 @@ public:
     }
     virtual void mutateBothSides(int numLeds, int sideAIndex, CRGB color)
     {
-        int halfLength = floor(numLeds / 2.0f);
-        int oppositeIndexB = Animation::oppositeIndexB(numLeds, sideAIndex);
+        int halfLength = floor(state.numLeds / 2.0f);
+        int oppositeIndexB = Animation::oppositeIndexB(state.numLeds, sideAIndex);
 
         // Apply mutations to side A and side B
         state.leds[sideAIndex] = state.leds[oppositeIndexB] = color;

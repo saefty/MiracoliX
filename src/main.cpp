@@ -1,7 +1,7 @@
 #include <memory>
 #include <vector>
-//#include <painlessMesh.h>
-//#include <TaskSchedulerDeclarations.h>
+// #include <painlessMesh.h>
+// #include <TaskSchedulerDeclarations.h>
 #include <TaskScheduler.h>
 #include <Arduino.h>
 #include <stdio.h>
@@ -10,7 +10,7 @@
 #include <esp_sleep.h>
 #include "service/animation/AnimationDeclarations.h"
 #include "service/MiracoliState.h"
-//#include "service/mesh/MeshService.h"
+// #include "service/mesh/MeshService.h"
 #include "service/button/ButtonService.h"
 
 #include "service/sensor/Orientation.h"
@@ -19,8 +19,8 @@
 
 #ifndef CONFIG_H
 
-//#define BLE_ENABLED
-#define NUM_LEDS 96
+// #define BLE_ENABLED
+#define NUM_LEDS 62
 #define MAX_BRIGHTNESS 51
 
 #endif // CONFIG_H
@@ -36,7 +36,7 @@ CLEDController &stripController = FastLED.addLeds<WS2812B, GPIO_NUM_5, GRB>(stri
 
 MiracoliState STATE(strip, NUM_LEDS, onBoardController, stripController);
 
-//MeshService meshService(&SYSTEM_SCHEDULER);
+// MeshService meshService(&SYSTEM_SCHEDULER);
 std::unique_ptr<ButtonService> ButtonService::instance_ = nullptr;
 ButtonService &buttonService = ButtonService::getInstance(6, 9, 10, STATE);
 
@@ -54,7 +54,6 @@ void setup()
   delay(1000);
   EEPROM.begin(512);
   pinMode(LED_BUILTIN, OUTPUT);
-  
 
   FastLED.setMaxPowerInVoltsAndMilliamps(4, 2000);
   FastLED.setBrightness(MAX_BRIGHTNESS);
@@ -62,47 +61,58 @@ void setup()
   deepSleep.init();
   // meshService.init();
   std::vector<Animation *> animations{
-      new LarsonScanner(STATE, NUM_LEDS, 30, RainbowColors_p),
-      new LarsonScanner(STATE, NUM_LEDS, 30, neonNightsPal),
-      new PhysicalAnimation(STATE, NUM_LEDS, 30, CRGB::Blue, CRGB::Black),
-      new AccelerationColorAnimation(STATE, NUM_LEDS, 25),
-      new AccelerationColorAnimation(STATE, NUM_LEDS, 25, autumnLeavesPalette),
-      new AccelerationColorAnimation(STATE, NUM_LEDS, 25, winterMorningPal),
-      new AccelerationColorAnimation(STATE, NUM_LEDS, 25, popArtPal),
-      new AccelerationColorAnimation(STATE, NUM_LEDS, 25, rainbowDelightPal),
-      new StaticMapAnimation(STATE, MESH, NUM_LEDS, 30),
-      new StaticMapAnimation(STATE, MANDELBULB, NUM_LEDS, 30),
-      new StaticMapAnimation(STATE, MANDELBULB, NUM_LEDS, 30, neonNightsPal),
-      new StaticMapAnimation(STATE, MANDELBULB, NUM_LEDS, 30, galaxyPal),
-      new SquareRotationAnimation(STATE, NUM_LEDS, 70),
-      new FireAnimation(STATE, NUM_LEDS, autumnLeavesPalette),
-      new FireAnimation(STATE, NUM_LEDS, beachPal),
-      new FireAnimation(STATE, NUM_LEDS, sunsetPal),
-      new FireAnimation(STATE, NUM_LEDS, forestPal),
-      new FireAnimation(STATE, NUM_LEDS, neonNightsPal),
-      new FireAnimation(STATE, NUM_LEDS, candyLandPal),
-      new FireAnimation(STATE, NUM_LEDS, galaxyPal, -1),
-      new FireAnimation(STATE, NUM_LEDS, galaxyPal),
-      new FireAnimation(STATE, NUM_LEDS, cherryBlossomPal),
-      new FireAnimation(STATE, NUM_LEDS, HeatColors_p, -1),
-      new FireAnimation(STATE, NUM_LEDS, desertOasisPal),
-      new FireAnimation(STATE, NUM_LEDS, RainbowColors_p, -1),
-      new FireAnimation(STATE, NUM_LEDS, LavaColors_p, -1),
-      new RainbowAnimation(STATE, NUM_LEDS, 30, 5),
-      new BlinkAnimation(STATE, NUM_LEDS, 1, CRGB::Blue, CRGB::Purple, 50, 50)};
+      new LarsonScanner(STATE, 30, RainbowColors_p),
+      new LarsonScanner(STATE, 30, neonNightsPal),
+      new PulsatingAnimation(STATE, 60, desertOasisPal, 1500),
+      new PulsatingAnimation(STATE, 60, desertOasisPal, 4000),
+      new PulsatingAnimation(STATE, 60, galaxyPal, 1500),
+      new PulsatingAnimation(STATE, 60, galaxyPal, 4000),
+      new PulsatingAnimation(STATE, 60, candyLandPal, 1500),
+      new PulsatingAnimation(STATE, 60, candyLandPal, 4000),
+      new PhysicalAnimation(STATE, 30, CRGB::Blue, CRGB::Black),
+      new AccelerationColorAnimation(STATE, 25),
+      new AccelerationColorAnimation(STATE, 25, autumnLeavesPalette),
+      new AccelerationColorAnimation(STATE, 25, winterMorningPal),
+      new AccelerationColorAnimation(STATE, 25, popArtPal),
+      new AccelerationColorAnimation(STATE, 25, rainbowDelightPal),
+      new StaticMapAnimation(STATE, MESH, 30),
+      new StaticMapAnimation(STATE, MANDELBULB, 30),
+      new StaticMapAnimation(STATE, MANDELBULB, 30, neonNightsPal),
+      new StaticMapAnimation(STATE, MANDELBULB, 30, galaxyPal),
+      new SquareRotationAnimation(STATE, 70),
+      new FireAnimation(STATE, autumnLeavesPalette),
+      new FireAnimation(STATE, beachPal),
+      new FireAnimation(STATE, sunsetPal),
+      new FireAnimation(STATE, forestPal),
+      new FireAnimation(STATE, neonNightsPal),
+      new FireAnimation(STATE, candyLandPal),
+      new FireAnimation(STATE, galaxyPal),
+      new FireAnimation(STATE, galaxyPal, -1),
+      new FireAnimation(STATE, cherryBlossomPal),
+      new FireAnimation(STATE, cherryBlossomPal, -1),
+      new FireAnimation(STATE, HeatColors_p),
+      new FireAnimation(STATE, HeatColors_p, -1),
+      new FireAnimation(STATE, desertOasisPal),
+      new FireAnimation(STATE, desertOasisPal, -1),
+      new FireAnimation(STATE, RainbowColors_p),
+      new FireAnimation(STATE, RainbowColors_p, -1),
+      new FireAnimation(STATE, LavaColors_p),
+      new FireAnimation(STATE, LavaColors_p, -1),
+      new RainbowAnimation(STATE, 30, 5),
+      new PulsatingAnimation(STATE, 60,  CRGBPalette16(CRGB::Blue, CRGB::Purple), 5000, true, 50, 0, 0.05)};
   STATE.init(animations);
   STATE.currentAnimation->init();
+  bno.init();
   buttonService.init();
   esp_sleep_enable_ext0_wakeup(GPIO_NUM_6, 0); // 1 = High, 0 = Low
 
-  bno.init();
-  #ifdef BLE_ENABLED
+#ifdef BLE_ENABLED
 
-    bleController = new BLEController(STATE);
-    bleController->beginBLE();
-  
-  #endif
-  
+  bleController = new BLEController(STATE);
+  bleController->beginBLE();
+
+#endif
+
   Serial.println("Starting up done");
 }
 

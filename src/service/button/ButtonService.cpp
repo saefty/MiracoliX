@@ -34,7 +34,9 @@ void invokePowerOff()
 
 void ButtonService::powerOff()
 {
-
+    delay(50);
+    _state.gEM.queueEvent(EventManager::kEventMenu8, 1);
+    delay(50);
     _state.gEM.queueEvent(EventManager::kEventMenu9, 1);
 }
 

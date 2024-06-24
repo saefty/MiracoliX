@@ -18,8 +18,8 @@ private:
     } particles[20];
 
 public:
-    PhysicalAnimation(MiracoliState &state, int numLeds, int frameRate, CRGB colorOn, CRGB colorOff)
-        : Animation(state, numLeds, frameRate)
+    PhysicalAnimation(MiracoliState &state, int frameRate, CRGB colorOn, CRGB colorOff)
+        : Animation(state, frameRate)
     {
     }
 
@@ -27,7 +27,7 @@ public:
     {
 
         // Clear all LEDs
-        fill_solid(state.leds, numLeds, CRGB::Black);
+        fill_solid(state.leds, state.numLeds, CRGB::Black);
         // Check for collisions with other particles
         for (int i = 0; i < particleCount; i++)
         {
@@ -49,13 +49,13 @@ public:
             // friction
             particles[i].velocityZ *= particles[i].friction;
 
-            particles[i].positionZ = constrain(particles[i].positionZ, 0, numLeds / 2);
+            particles[i].positionZ = constrain(particles[i].positionZ, 0, state.numLeds / 2);
 
             float magnitute = sqrt(state.acceleration.x * state.acceleration.x + state.acceleration.y * state.acceleration.y + state.acceleration.z * state.acceleration.z);
 
             // map magnitute to color
             CRGB clr = ColorFromPalette(colorPalette, map(magnitute, 0, 50, 0, 255), 255, NOBLEND);
-            mutateBothSides(numLeds, static_cast<int>(particles[i].positionZ), clr);
+            mutateBothSides(state.numLeds, static_cast<int>(particles[i].positionZ), clr);
         }
         for (int i = 0; i < particleCount; i++)
         {

@@ -27,8 +27,8 @@ private:
     CRGBPalette16 currentPalette = RainbowColors_p;
 
 public:
-    SquareRotationAnimation(MiracoliState &state, int numLeds, int frameRate)
-        : Animation(state, numLeds, frameRate), angle(0) {}
+    SquareRotationAnimation(MiracoliState &state, int frameRate)
+        : Animation(state, frameRate), angle(0) {}
 
     virtual void operator()(int eventCode, int eventParam) override
     {
@@ -91,7 +91,7 @@ public:
         // half rotation
 
         sensors_vec_t euler = state.orientation;
-        int middle = floor(numLeds / 4.0f);
+        int middle = floor(state.numLeds / 4.0f);
         for (int i = -middle; i < middle; i++)
         {
             float cartesianX = polarToCartesianX(euler.x * PI / 180, euler.z * PI / 180, i);
@@ -100,19 +100,19 @@ public:
 
             if (doesIntersectSphere({cartesianX, cartesianY, cartesianZ}, {{6, 0, 0}, 2.0f}))
             {
-                mutateBothSides(numLeds, middle + i, CRGB::Green);
+                mutateBothSides(state.numLeds, middle + i, CRGB::Green);
             }
             else if (doesIntersectSphere({cartesianX, cartesianY, cartesianZ}, {{0, 0, 6}, 2.0f}))
             {
-                mutateBothSides(numLeds, middle + i, CRGB::Blue);
+                mutateBothSides(state.numLeds, middle + i, CRGB::Blue);
             }
             else if (doesIntersectCube({cartesianX, cartesianY, cartesianZ}, {{-9, -8, -8}, {-1, -1, -1}}))
             {
-                mutateBothSides(numLeds, middle + i, CRGB::Red);
+                mutateBothSides(state.numLeds, middle + i, CRGB::Red);
             }
             else
             {
-                mutateBothSides(numLeds, middle + i, CRGB::Black);
+                mutateBothSides(state.numLeds, middle + i, CRGB::Black);
             }
 
             /*

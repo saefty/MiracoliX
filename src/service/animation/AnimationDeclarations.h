@@ -11,7 +11,7 @@
 #include "PhysicalAnimation.h"
 #include "AccelerationColorAnimation.h"
 #include "StaticMapAnimation.h"
-
+#include "PulsatingAnimation.h"
 
 #ifndef AnimationDeclarations_h
 #define AnimationDeclarations_h

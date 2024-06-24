@@ -21,8 +21,8 @@ private:
     unsigned long animationInterval = 150;
 
 public:
-    LarsonScanner(MiracoliState &state, int numLeds, int frameRate, CRGBPalette256 palette)
-        : Animation(state, numLeds, frameRate), palette(palette)
+    LarsonScanner(MiracoliState &state, int frameRate, CRGBPalette256 palette)
+        : Animation(state, frameRate), palette(palette)
     {
         this->colorOn = ColorFromPalette(palette, currentColorIndex); // Initializing colorOn from palette
         this->colorOff = CRGB::Black;                                 // Assuming you still want the off color to be black
@@ -31,7 +31,7 @@ public:
     void tick() override
     {
         unsigned long currentMillis = millis();
-        int middle = numLeds / 2;
+        int middle = state.numLeds / 2;
         int scannerWidth = 5; // Width of the scanner in pixels
 
         syncAcceleration(5);
@@ -48,7 +48,7 @@ public:
             {
                 if (i >= 0 && i < middle)
                 {
-                    mutateBothSides(numLeds, i, colorOn);
+                    mutateBothSides(state.numLeds, i, colorOn);
                 }
                 else
                 {
