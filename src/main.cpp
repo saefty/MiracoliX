@@ -20,8 +20,8 @@
 #ifndef CONFIG_H
 
 // #define BLE_ENABLED
-#define NUM_LEDS 62
-#define MAX_BRIGHTNESS 51
+#define NUM_LEDS 93
+#define MAX_BRIGHTNESS 125
 
 #endif // CONFIG_H
 
@@ -61,43 +61,35 @@ void setup()
   deepSleep.init();
   // meshService.init();
   std::vector<Animation *> animations{
-      new LarsonScanner(STATE, 30, RainbowColors_p),
-      new LarsonScanner(STATE, 30, neonNightsPal),
-      new PulsatingAnimation(STATE, 60, desertOasisPal, 1500),
-      new PulsatingAnimation(STATE, 60, desertOasisPal, 4000),
-      new PulsatingAnimation(STATE, 60, galaxyPal, 1500),
-      new PulsatingAnimation(STATE, 60, galaxyPal, 4000),
-      new PulsatingAnimation(STATE, 60, candyLandPal, 1500),
-      new PulsatingAnimation(STATE, 60, candyLandPal, 4000),
-      new PhysicalAnimation(STATE, 30, CRGB::Blue, CRGB::Black),
+      new LarsonScanner(STATE, 120, RainbowColors_p),
+      new LarsonScanner(STATE, 120, neonNightsPal),
+      new PulsatingAnimation(STATE, 60, desertOasisPal, 1500, false, 50, 30),
+      new PulsatingAnimation(STATE, 60, desertOasisPal, 800, false, 50, 30),
+      new PulsatingAnimation(STATE, 60, galaxyPal, 1500, false, 50, 30),
+      new PulsatingAnimation(STATE, 60, galaxyPal, 800, false, 50, 30),
+      new PulsatingAnimation(STATE, 60, candyLandPal, 1500, false, 50, 30),
+      new PulsatingAnimation(STATE, 60, candyLandPal, 800, false, 50, 30),
+      new PulsatingAnimation(STATE, 60, forestPal, 800, false, 50, 30),
+      new PulsatingAnimation(STATE, 60, RainbowColors_p, 800, false, 50, 30),
       new AccelerationColorAnimation(STATE, 25),
       new AccelerationColorAnimation(STATE, 25, autumnLeavesPalette),
       new AccelerationColorAnimation(STATE, 25, winterMorningPal),
       new AccelerationColorAnimation(STATE, 25, popArtPal),
+      new AccelerationColorAnimation(STATE, 25, LavaColors_p),
+      new AccelerationColorAnimation(STATE, 25, forestPal),
       new AccelerationColorAnimation(STATE, 25, rainbowDelightPal),
-      new StaticMapAnimation(STATE, MESH, 30),
-      new StaticMapAnimation(STATE, MANDELBULB, 30),
-      new StaticMapAnimation(STATE, MANDELBULB, 30, neonNightsPal),
-      new StaticMapAnimation(STATE, MANDELBULB, 30, galaxyPal),
-      new SquareRotationAnimation(STATE, 70),
-      new FireAnimation(STATE, autumnLeavesPalette),
-      new FireAnimation(STATE, beachPal),
-      new FireAnimation(STATE, sunsetPal),
-      new FireAnimation(STATE, forestPal),
-      new FireAnimation(STATE, neonNightsPal),
-      new FireAnimation(STATE, candyLandPal),
-      new FireAnimation(STATE, galaxyPal),
-      new FireAnimation(STATE, galaxyPal, -1),
-      new FireAnimation(STATE, cherryBlossomPal),
-      new FireAnimation(STATE, cherryBlossomPal, -1),
-      new FireAnimation(STATE, HeatColors_p),
-      new FireAnimation(STATE, HeatColors_p, -1),
-      new FireAnimation(STATE, desertOasisPal),
-      new FireAnimation(STATE, desertOasisPal, -1),
-      new FireAnimation(STATE, RainbowColors_p),
-      new FireAnimation(STATE, RainbowColors_p, -1),
-      new FireAnimation(STATE, LavaColors_p),
-      new FireAnimation(STATE, LavaColors_p, -1),
+      new FireAnimation(STATE, autumnLeavesPalette, 1, 60),
+      new FireAnimation(STATE, beachPal, 1, 60),
+      new FireAnimation(STATE, sunsetPal, 1, 60),
+      new FireAnimation(STATE, forestPal, 1, 60),
+      new FireAnimation(STATE, neonNightsPal, 1, 60),
+      new FireAnimation(STATE, candyLandPal, 1, 60),
+      new FireAnimation(STATE, galaxyPal, 1, 60),
+      new FireAnimation(STATE, cherryBlossomPal, 1, 60),
+      new FireAnimation(STATE, HeatColors_p, 1, 60),
+      new FireAnimation(STATE, desertOasisPal, 1, 60),
+      new FireAnimation(STATE, RainbowColors_p, 1, 60),
+      new FireAnimation(STATE, LavaColors_p, 1, 60),
       new RainbowAnimation(STATE, 30, 5),
       new PulsatingAnimation(STATE, 60,  CRGBPalette16(CRGB::Blue, CRGB::Purple), 5000, true, 50, 0, 0.05)};
   STATE.init(animations);

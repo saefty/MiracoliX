@@ -14,7 +14,7 @@ private:
     MiracoliState &_state;
     Adafruit_BNO055 _bno;
     int _lastCalibrationStatus = 0;
-    bool enabled = true;
+    bool enabled = false;
 
     virtual void operator()(int eventCode, int eventParam);
 public:

@@ -17,8 +17,8 @@ private:
     unsigned long explodeUntil = 0;
 
 public:
-    FireAnimation(MiracoliState &state, CRGBPalette16 firePalette, int moveSpeed = 1)
-        : Animation(state, 30), currentPalette(firePalette), moveSpeed(moveSpeed), direction(moveSpeed > 0) {}
+    FireAnimation(MiracoliState &state, CRGBPalette16 firePalette, int moveSpeed = 1, int frameRate = 30)
+        : Animation(state, frameRate), currentPalette(firePalette), moveSpeed(moveSpeed), direction(moveSpeed > 0) {}
 
     virtual void operator()(int eventCode, int eventParam) override
     {
