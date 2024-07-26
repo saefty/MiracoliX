@@ -35,7 +35,7 @@ void invokePowerOff()
 void ButtonService::powerOff()
 {
     delay(50);
-    _state.gEM.queueEvent(EventManager::kEventMenu8, 1);
+    _state.gEM.queueEvent(EventManager::kEventMenu8, 1); // send orientation to deep sleep
     delay(50);
     _state.gEM.queueEvent(EventManager::kEventMenu9, 1);
 }

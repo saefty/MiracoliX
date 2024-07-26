@@ -149,7 +149,6 @@ public:
         }
         if (eventCode == EventManager::kEventMenu9)
         {
-            _state.gEM.queueEvent(EventManager::kEventMenu8, 1); // send orientation to deep sleep
             Serial.println("Going to sleep now");
             digitalWrite(LED_BUILTIN, HIGH);
             delay(1000);
